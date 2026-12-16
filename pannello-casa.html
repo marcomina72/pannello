@@ -180,13 +180,19 @@ label{display:grid;gap:6px;font-weight:700}
   <h1>Gestione pannello</h1>
 
   <div class="card">
-    <h2>Messaggio alla mamma</h2>
+    <h2>Nuovo messaggio per il pannello</h2>
+    <label>Il tuo nome <input id="me" placeholder="es. Marco, oppure Giulia" autocomplete="off"></label>
+    <p class="small">Sul pannello comparirà "Messaggio da" seguito da questo nome. Ogni telefono ha il suo.</p>
     <textarea id="mtext" rows="3" placeholder="Scrivi il messaggio…"></textarea>
     <div class="row"><button id="msend" class="pri">Invia al pannello</button></div>
   </div>
 
   <div class="card">
     <h2>Programma della giornata</h2>
+    <div id="remote" class="hide" style="background:var(--yel);color:#1b1400;border-radius:14px;padding:14px;display:grid;gap:10px">
+      <b id="remoteT"></b>
+      <div class="row"><button id="remoteUse" style="background:#1b1400;color:var(--yel)">Usa il programma ricevuto</button><button id="remoteKeep" style="background:transparent;border:2px solid #1b1400;color:#1b1400">Tieni il mio</button></div>
+    </div>
     <p class="sample" id="sampleNote">Attività di esempio: modificale con orari e nomi reali, poi tocca "Invia programma".</p>
     <div id="rows" style="display:grid;gap:12px"></div>
     <div class="row"><button id="add">Aggiungi attività</button><button id="push" class="pri">Invia programma al pannello</button></div>
@@ -200,7 +206,7 @@ label{display:grid;gap:6px;font-weight:700}
 
   <div class="card">
     <h2>Impostazioni</h2>
-    <label>Come ti chiama la mamma <input id="sender" placeholder="es. Marco"></label>
+    <label>Chi riceve "Sto bene" e "Chiamami" <input id="sender" placeholder="es. Marco e Giulia"></label>
     <label>Avvisami se non conferma entro (minuti) <input id="miss" type="number" min="5" max="180" step="5" inputmode="numeric"></label>
     <div><b>Argomento da seguire nell'app ntfy</b><div class="mono" id="ftopic"></div></div>
     <div class="row"><button id="copyt">Copia argomento</button><button id="reset">Cambia codice o ruolo</button></div>
@@ -299,7 +305,8 @@ const saveSt=()=>LS.set('st',st);
 const inRange=(a,k=dkey())=>(!a.from||a.from<=k)&&(!a.to||a.to>=k);
 const fmtD=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('it-IT',{day:'numeric',month:'long'})};
 function items(){return (cfg?.items||[]).filter(a=>a.days&&a.days[wd()]&&inRange(a)).sort((a,b)=>a.t.localeCompare(b.t))}
-const who=()=>(cfg&&cfg.sender)||'tuo figlio';
+const who=()=>(cfg&&cfg.sender)||'la famiglia';
+const fromOf=m=>(m.title&&m.title!=='Messaggio'&&m.title!=='CONFIG')?m.title:who();
 function renderPanel(){
   const now=new Date(),d=day(),list=items();
   $('#today').innerHTML=list.length?list.map(a=>{
@@ -335,20 +342,21 @@ function closeOv(){stopRing();$('#alert').classList.add('hide');$('#msg').classL
 function showMsg(m){
   cur={type:'m',m};
   const t=new Date(m.time*1000);
-  $('#mfrom').textContent=`Messaggio da ${who()}`;$('#mtime').textContent=`Arrivato alle ${hm(t)}`;
+  $('#mfrom').textContent=`Messaggio da ${fromOf(m)}`;$('#mtime').textContent=`Arrivato alle ${hm(t)}`;
   $('#mtextv').textContent=m.message;$('#mtextv').classList.add('hide');
   $('#mchoose').classList.remove('hide');$('#mafter').classList.add('hide');
   $('#msg').classList.remove('hide');
-  startRing(`Hai un messaggio da ${who()}`,m.priority>=5?8000:20000);
+  startRing(`Hai un messaggio da ${fromOf(m)}`,m.priority>=5?8000:20000);
 }
 function onPanelMsg(m){
   if((m.tags||[]).includes('config')){
+    if((m.tags||[]).includes('echo'))return;
     try{const c=JSON.parse(m.message);if(c&&Array.isArray(c.items)){cfg=c;LS.set('cfg',c);renderPanel();toast('Programma aggiornato');pub(tf(),'Il pannello ha ricevuto il nuovo programma',{priority:2,tags:['calendar']})}}catch(e){}
     return;
   }
   if(Date.now()/1000-m.time>6*3600)return;
   if(msgQ.some(x=>x.id===m.id))return;
-  msgQ.push({id:m.id,time:m.time,message:m.message,priority:m.priority||3});LS.set('msgq',msgQ);check();
+  msgQ.push({id:m.id,time:m.time,message:m.message,title:m.title||'',priority:m.priority||3});LS.set('msgq',msgQ);check();
 }
 let lastBtn=0;
 function panelBtn(text,o,ok){if(Date.now()-lastBtn<30000){toast('Già inviato, aspetta un momento');return}lastBtn=Date.now();pub(tf(),text,o).then(r=>toast(r?ok:'Nessuna connessione: riprovo appena torna'))}
@@ -382,7 +390,7 @@ function startPanel(){
   $('#mlisten').onclick=()=>openMsg(true);
   $('#magain').onclick=()=>{if(!cur||cur.type!=='m')return;cur.heard=true;say(cur.m.message)};
   $('#mread').onclick=()=>{if(!cur||cur.type!=='m')return;const m=cur.m;msgQ=msgQ.filter(x=>x.id!==m.id);LS.set('msgq',msgQ);
-    pub(tf(),`${cur.heard?'Ha ascoltato':'Ha letto'}: "${m.message.slice(0,80)}${m.message.length>80?'…':''}"`,{priority:2,tags:['envelope']});closeOv()};
+    pub(tf(),`${cur.heard?'Ha ascoltato':'Ha letto'} il messaggio di ${fromOf(m)}: "${m.message.slice(0,80)}${m.message.length>80?'…':''}"`,{priority:2,tags:['envelope']});closeOv()};
   $('#okb').onclick=()=>panelBtn('La mamma dice che sta bene',{priority:3,tags:['heart']},`Inviato a ${who()}`);
   $('#callb').onclick=()=>panelBtn('La mamma chiede di essere chiamata',{title:'Richiesta di chiamata',priority:5,tags:['telephone_receiver']},`Richiesta inviata a ${who()}`);
   let lp;const g=$('#gear');
@@ -392,14 +400,17 @@ function startPanel(){
   $('#pclose').onclick=()=>$('#pset').classList.add('hide');
   $('#pexit').onclick=async()=>{await stopBeat();LS.set('role',null);location.reload()};
   sub(tp(),'12h',onPanelMsg,on=>{$('#net').classList.toggle('on',on);$('#nett').textContent=on?'Collegato':'Non collegato';if(on)flush()});
-  setInterval(tick,1000);setInterval(()=>{renderPanel();check()},15000);beat();setInterval(beat,BEAT_EVERY);window.addEventListener('online',beat);setInterval(flush,60000);setInterval(wake,60000);
+  setInterval(tick,1000);setInterval(()=>{renderPanel();check()},15000);beat();setInterval(beat,BEAT_EVERY);
+  const echo=()=>{if(cfg)send({topic:tp(),message:JSON.stringify(cfg),title:'CONFIG',tags:['config','echo'],priority:1})};setTimeout(echo,20000);setInterval(echo,6*3600000);window.addEventListener('online',beat);setInterval(flush,60000);setInterval(wake,60000);
   setTimeout(check,1500);
   pub(tf(),'Pannello acceso',{priority:2,tags:['computer']});
 }
 
 /* ---------- admin ---------- */
 let draft,log;
-function saveDraft(){LS.set('draft',draft)}
+function saveDraft(){LS.set('draft',draft);LS.set('dirty',true)}
+const norm=c=>JSON.stringify({sender:(c.sender||'').trim(),miss:+c.miss||30,items:(c.items||[]).map(a=>({id:a.id,t:a.t,title:(a.title||'').trim(),note:(a.note||'').trim(),kind:a.kind,days:(a.days||[]).map(x=>x?1:0),from:a.from||'',to:a.to||''}))});
+function cfgOf(d){return {v:1,sender:(d.sender||'').trim(),miss:d.miss,items:d.items.map(a=>({id:a.id,t:a.t,title:a.title.trim(),note:(a.note||'').trim(),kind:a.kind,days:a.days.map(x=>x?1:0),...(a.from?{from:a.from}:{}),...(a.to?{to:a.to}:{})}))}}
 function renderRows(){
   $('#rows').innerHTML=draft.items.map((a,i)=>`<div class="it" data-i="${i}">
     <input type="time" step="60" value="${esc(a.t)}" data-f="t" aria-label="Ora">
@@ -416,9 +427,10 @@ function renderLog(){
 }
 function startAdmin(){
   showOnly('#admin');
+  if(LS.get('draft',null))LS.set('draft_seen',true);
   draft=LS.get('draft',null);if(!draft){draft=JSON.parse(JSON.stringify(SAMPLE));draft.items.forEach(a=>a.id=uid())}else $('#sampleNote').classList.add('hide');
   log=LS.get('log',[]);
-  $('#sender').value=draft.sender||'';$('#miss').value=draft.miss||30;$('#ftopic').textContent=tf();
+  const fields=()=>{$('#sender').value=draft.sender||'';$('#miss').value=draft.miss||30};fields();$('#ftopic').textContent=tf();
   renderRows();renderLog();
   const rows=$('#rows');
   rows.addEventListener('input',e=>{const f=e.target.dataset.f,box=e.target.closest('.it');if(!f||!box)return;draft.items[+box.dataset.i][f]=e.target.value;saveDraft()});
@@ -431,15 +443,36 @@ function startAdmin(){
   $('#push').onclick=async()=>{
     const bad=draft.items.find(a=>!a.title.trim()||!/^\d\d:\d\d$/.test(a.t));if(bad){toast('Ogni attività deve avere ora e nome');return}
     const badR=draft.items.find(a=>a.from&&a.to&&a.from>a.to);if(badR){toast(`"${badR.title}": la data Dal viene dopo la data Al`);return}
-    const c={v:1,sender:draft.sender,miss:draft.miss,items:draft.items.map(a=>({id:a.id,t:a.t,title:a.title.trim(),note:(a.note||'').trim(),kind:a.kind,days:a.days.map(x=>x?1:0),...(a.from?{from:a.from}:{}),...(a.to?{to:a.to}:{})}))};
+    const c=cfgOf(draft);
     const s=JSON.stringify(c);if(new Blob([s]).size>3800){toast('Programma troppo lungo: accorcia le note');return}
     const ok=await pub(tp(),s,{title:'CONFIG',tags:['config'],priority:1});$('#sampleNote').classList.add('hide');
+    if(ok){LS.set('dirty',false);LS.set('cfgT',Date.now());$('#remote').classList.add('hide')}
     toast(ok?'Programma inviato':'Nessuna connessione: lo invio appena torna');
   };
-  $('#msend').onclick=async()=>{const t=$('#mtext').value.trim();if(!t)return;const ok=await pub(tp(),t,{title:'Messaggio',priority:4});if(ok)$('#mtext').value='';toast(ok?'Messaggio inviato':'Nessuna connessione: lo invio appena torna')};
+  $('#me').value=LS.get('me','');
+  $('#me').oninput=e=>LS.set('me',e.target.value.trim());
+  $('#msend').onclick=async()=>{const t=$('#mtext').value.trim();if(!t)return;const me=LS.get('me','');if(!me){toast('Scrivi prima il tuo nome, qui sopra');$('#me').focus();return}const ok=await pub(tp(),t,{title:me,priority:4});if(ok)$('#mtext').value='';toast(ok?'Messaggio inviato':'Nessuna connessione: lo invio appena torna')};
   $('#copyt').onclick=async()=>{try{await navigator.clipboard.writeText(tf());toast('Copiato')}catch(e){toast('Copia non riuscita: tieni premuto sul testo')}};
   $('#reset').onclick=()=>{LS.set('role',null);location.reload()};
-  sub(tf(),'12h',m=>{if(log.some(e=>e.id===m.id))return;log.unshift({id:m.id,time:m.time,msg:m.message,title:m.title||'',p:m.priority||3});log=log.slice(0,100);LS.set('log',log);renderLog()},
+    let pending=null,boot=Date.now();
+  const load=(c,t)=>{draft={sender:c.sender||'',miss:c.miss||30,items:c.items.map(a=>({id:a.id||uid(),t:a.t,title:a.title,note:a.note||'',kind:a.kind,days:(a.days||ALL).slice(),from:a.from||'',to:a.to||''}))};
+    LS.set('draft',draft);LS.set('dirty',false);LS.set('cfgT',t);$('#sampleNote').classList.add('hide');$('#remote').classList.add('hide');fields();renderRows()};
+  $('#remoteUse').onclick=()=>{if(pending)load(pending.c,pending.t);pending=null;toast('Programma aggiornato')};
+  $('#remoteKeep').onclick=()=>{if(pending)LS.set('cfgT',pending.t);pending=null;$('#remote').classList.add('hide')};
+  const addLog=e=>{if(log.some(x=>x.id===e.id))return;log.push(e);log.sort((a,b)=>b.time-a.time);log=log.slice(0,100);LS.set('log',log);renderLog()};
+  sub(tp(),'12h',m=>{
+    const tags=m.tags||[];
+    if(tags.includes('config')){
+      let c;try{c=JSON.parse(m.message)}catch(e){return}if(!c||!Array.isArray(c.items))return;
+      const t=m.time*1000;if(t<=LS.get('cfgT',0))return;
+      if(norm(c)===norm(draft)){LS.set('cfgT',t);return}
+      const fresh=!LS.get('draft_seen',false);
+      if(!LS.get('dirty',false)||fresh){load(c,t);LS.set('draft_seen',true);if(Date.now()-boot>5000)toast('Programma aggiornato da un altro telefono');return}
+      pending={c,t};$('#remoteT').textContent=`Alle ${hm(new Date(t))} un altro telefono ha inviato un programma diverso dal tuo. Se ora invii il tuo, lo sostituisci.`;$('#remote').classList.remove('hide');return;
+    }
+    addLog({id:m.id,time:m.time,msg:m.message,title:'Messaggio di '+fromOf(m),p:2});
+  },()=>{});
+  sub(tf(),'12h',m=>addLog({id:m.id,time:m.time,msg:m.message,title:m.title||'',p:m.priority||3}),
     on=>{$('#lstate').textContent=on?'Collegato: qui vedi conferme e avvisi in tempo reale.':'Non collegato, riprovo…';if(on)flush()});
   setInterval(flush,60000);
 }
