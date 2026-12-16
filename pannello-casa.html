@@ -163,9 +163,11 @@ label{display:grid;gap:6px;font-weight:700}
 .it{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px;grid-template-columns:130px minmax(0,1fr)}
 .it select{align-self:center}
 .it .full{grid-column:1/-1}
-.days{display:flex;flex-wrap:wrap;gap:4px}
-.days button{min-height:44px;width:40px;padding:0;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-weight:700}
+.days{display:flex;gap:4px}
+.days button{min-height:44px;flex:1 1 0;padding:0;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-weight:700}
 .days button[aria-pressed=true]{background:var(--sky);color:var(--dark);border-color:var(--sky)}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.dr label{font-weight:400;color:var(--mut)}
 .del{background:none;color:var(--pink);min-height:44px;padding:0 8px;justify-self:end}
 #log{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:420px;overflow:auto}
 #log li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:10px 12px;border-radius:12px;background:var(--bg)}
@@ -294,13 +296,15 @@ function setup(){
 let cfg=null,st={},msgQ=[],cur=null;
 function day(){const k=dkey();if(!st[k])st={[k]:{done:{},snooze:{},missed:{}}};return st[k]}
 const saveSt=()=>LS.set('st',st);
-function items(){return (cfg?.items||[]).filter(a=>a.days&&a.days[wd()]).sort((a,b)=>a.t.localeCompare(b.t))}
+const inRange=(a,k=dkey())=>(!a.from||a.from<=k)&&(!a.to||a.to>=k);
+const fmtD=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('it-IT',{day:'numeric',month:'long'})};
+function items(){return (cfg?.items||[]).filter(a=>a.days&&a.days[wd()]&&inRange(a)).sort((a,b)=>a.t.localeCompare(b.t))}
 const who=()=>(cfg&&cfg.sender)||'tuo figlio';
 function renderPanel(){
   const now=new Date(),d=day(),list=items();
   $('#today').innerHTML=list.length?list.map(a=>{
     const done=d.done[a.id],late=!done&&now>=at(a.t);
-    return `<li class="${done?'done':late?'late':''}"><span class="t">${esc(a.t)}</span><span>${a.kind==='med'?PILL:BELL}${esc(a.title)}${a.note?`<span class="n">${esc(a.note)}</span>`:''}</span><span class="s">${done?'fatto alle '+esc(done):late?'da fare':''}</span></li>`}).join('')
+    return `<li class="${done?'done':late?'late':''}"><span class="t">${esc(a.t)}</span><span>${a.kind==='med'?PILL:BELL}${esc(a.title)}${a.note||a.to?`<span class="n">${esc([a.note,a.to?(a.to===dkey()?'oggi è l\'ultimo giorno':'fino al '+fmtD(a.to)):''].filter(Boolean).join(' · '))}</span>`:''}</span><span class="s">${done?'fatto alle '+esc(done):late?'da fare':''}</span></li>`}).join('')
     :`<li class="empty">${cfg?'Nessuna attività per oggi.':'In attesa del programma da '+esc(who())+'.'}</li>`;
   const nx=list.find(a=>!d.done[a.id]&&at(a.t)>now);
   $('#next').innerHTML=nx?`<span>Prossima attività alle ${esc(nx.t)}</span><b>${esc(nx.title)}</b>`:`<span>Prossima attività</span><b>${list.length&&list.every(a=>d.done[a.id])?'Per oggi hai fatto tutto':'Nessun\'altra per oggi'}</b>`;
@@ -348,13 +352,26 @@ function onPanelMsg(m){
 }
 let lastBtn=0;
 function panelBtn(text,o,ok){if(Date.now()-lastBtn<30000){toast('Già inviato, aspetta un momento');return}lastBtn=Date.now();pub(tf(),text,o).then(r=>toast(r?ok:'Nessuna connessione: riprovo appena torna'))}
+/* Avviso "pannello spento": ogni 10 minuti il pannello rinvia a ntfy un avviso programmato tra 30 minuti
+   con lo stesso sequence_id, che sostituisce quello precedente ancora in attesa. Se il pannello si ferma
+   (tasto Home, schermo bloccato, niente internet), l'ultimo avviso parte davvero. 10 minuti = circa 150
+   messaggi al giorno, sotto il limite giornaliero del server gratuito ntfy.sh. */
+const BEAT_SEQ='pannello-vivo',BEAT_EVERY=600000,BEAT_DELAY='30m';
+async function beat(){
+  const last=LS.get('beat',0),now=Date.now();
+  const ok=await send({topic:tf(),message:'Il pannello non dà segni di vita da almeno 30 minuti. Forse è stato premuto il tasto Home, lo schermo si è bloccato o manca internet.',title:'Pannello spento?',priority:5,tags:['warning'],delay:BEAT_DELAY,sequence_id:BEAT_SEQ});
+  if(!ok)return;
+  if(last&&now-last>35*60000){const m=Math.round((now-last)/60000);pub(tf(),`Il pannello è di nuovo attivo (era fermo da circa ${m>=90?Math.round(m/60)+' ore':m+' minuti'})`,{priority:3,tags:['white_check_mark']})}
+  LS.set('beat',now);
+}
+async function stopBeat(){try{await fetch(`${NTFY}/${encodeURIComponent(tf())}/${BEAT_SEQ}`,{method:'DELETE'})}catch(e){}LS.set('beat',0)}
 function startPanel(){
   showOnly('#panel');
   cfg=LS.get('cfg',null);st=LS.get('st',{});msgQ=LS.get('msgq',[]);day();saveSt();
   tick();renderPanel();
   if(!unlocked)$('#sbar').classList.remove('hide');
   document.addEventListener('pointerdown',()=>{if(!unlocked)unlock()},{capture:true});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){wake();tick();renderPanel();check()}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){wake();tick();renderPanel();check();beat()}});
   $('#adone').onclick=()=>{if(!cur||cur.type!=='a')return;const a=cur.a,d=day(),n=hm(new Date());d.done[a.id]=n;saveSt();
     pub(tf(),`${a.title} (${a.t}) fatta alle ${n}${d.missed[a.id]?', in ritardo':''}`,{title:'Confermato',priority:3,tags:['white_check_mark']});closeOv()};
   $('#asnz').onclick=()=>{if(!cur||cur.type!=='a')return;day().snooze[cur.a.id]=Date.now()+600000;saveSt();closeOv()};
@@ -373,9 +390,9 @@ function startPanel(){
   for(const e of ['pointerup','pointerleave','pointercancel'])g.addEventListener(e,()=>clearTimeout(lp));
   $('#ptest').onclick=()=>{unlock();beep();setTimeout(()=>say('Prova del suono'),1300)};
   $('#pclose').onclick=()=>$('#pset').classList.add('hide');
-  $('#pexit').onclick=()=>{LS.set('role',null);location.reload()};
+  $('#pexit').onclick=async()=>{await stopBeat();LS.set('role',null);location.reload()};
   sub(tp(),'12h',onPanelMsg,on=>{$('#net').classList.toggle('on',on);$('#nett').textContent=on?'Collegato':'Non collegato';if(on)flush()});
-  setInterval(tick,1000);setInterval(()=>{renderPanel();check()},15000);setInterval(flush,60000);setInterval(wake,60000);
+  setInterval(tick,1000);setInterval(()=>{renderPanel();check()},15000);beat();setInterval(beat,BEAT_EVERY);window.addEventListener('online',beat);setInterval(flush,60000);setInterval(wake,60000);
   setTimeout(check,1500);
   pub(tf(),'Pannello acceso',{priority:2,tags:['computer']});
 }
@@ -390,7 +407,9 @@ function renderRows(){
     <input class="full" value="${esc(a.note)}" data-f="note" placeholder="Nota (facoltativa): dose, come prenderla…" aria-label="Nota">
     <select data-f="kind" aria-label="Tipo"><option value="med"${a.kind==='med'?' selected':''}>Medicina</option><option value="other"${a.kind!=='med'?' selected':''}>Altro</option></select>
     <button class="del" data-del>Elimina</button>
-    <div class="days full">${DL.map((l,j)=>`<button type="button" data-d="${j}" aria-pressed="${!!a.days[j]}" aria-label="Giorno ${j+1}">${l}</button>`).join('')}</div></div>`).join('');
+    <div class="days full">${DL.map((l,j)=>`<button type="button" data-d="${j}" aria-pressed="${!!a.days[j]}" aria-label="Giorno ${j+1}">${l}</button>`).join('')}</div>
+    <div class="dr full"><label>Dal <input type="date" value="${esc(a.from||'')}" data-f="from"></label><label>Al <input type="date" value="${esc(a.to||'')}" data-f="to"></label></div>
+    <div class="small full">${a.to&&a.to<dkey()?'<b style="color:var(--pink)">Terminata il '+esc(fmtD(a.to))+': puoi eliminarla.</b> ':''}Lascia vuoti Dal e Al per ripeterla sempre.</div></div>`).join('');
 }
 function renderLog(){
   $('#log').innerHTML=log.length?log.map(e=>{const t=new Date(e.time*1000);return `<li class="${e.p>=5?'w':''}"><time>${t.toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit'})} ${hm(t)}</time><span>${e.title?`<b>${esc(e.title)}</b> · `:''}${esc(e.msg)}</span></li>`}).join(''):'<li><span></span><span>Ancora niente dal pannello.</span></li>';
@@ -411,7 +430,8 @@ function startAdmin(){
   $('#miss').oninput=e=>{draft.miss=Math.max(5,+e.target.value||30);saveDraft()};
   $('#push').onclick=async()=>{
     const bad=draft.items.find(a=>!a.title.trim()||!/^\d\d:\d\d$/.test(a.t));if(bad){toast('Ogni attività deve avere ora e nome');return}
-    const c={v:1,sender:draft.sender,miss:draft.miss,items:draft.items.map(a=>({id:a.id,t:a.t,title:a.title.trim(),note:(a.note||'').trim(),kind:a.kind,days:a.days.map(x=>x?1:0)}))};
+    const badR=draft.items.find(a=>a.from&&a.to&&a.from>a.to);if(badR){toast(`"${badR.title}": la data Dal viene dopo la data Al`);return}
+    const c={v:1,sender:draft.sender,miss:draft.miss,items:draft.items.map(a=>({id:a.id,t:a.t,title:a.title.trim(),note:(a.note||'').trim(),kind:a.kind,days:a.days.map(x=>x?1:0),...(a.from?{from:a.from}:{}),...(a.to?{to:a.to}:{})}))};
     const s=JSON.stringify(c);if(new Blob([s]).size>3800){toast('Programma troppo lungo: accorcia le note');return}
     const ok=await pub(tp(),s,{title:'CONFIG',tags:['config'],priority:1});$('#sampleNote').classList.add('hide');
     toast(ok?'Programma inviato':'Nessuna connessione: lo invio appena torna');
