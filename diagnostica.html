@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnostica invio</title>
+<style>body{font:18px -apple-system,system-ui,sans-serif;background:#0b2540;color:#fff;margin:0;padding:20px}
+h1{font-size:24px;margin:0 0 6px}p{color:#9fb6cc;margin:0 0 16px}
+button{font:inherit;font-weight:700;background:#ffd84d;color:#1a1400;border:0;border-radius:12px;padding:16px;width:100%}
+ol{padding-left:22px}li{margin:10px 0;line-height:1.35}.ok{color:#3ddc84}.no{color:#ff7a8a}small{color:#9fb6cc;display:block;word-break:break-all}</style></head>
+<body><h1>Diagnostica invio</h1>
+<p>Prova i 4 modi di invio verso ntfy su un argomento di prova casuale, senza codice di famiglia. Poi controlla quali messaggi sono arrivati davvero.</p>
+<button id="go">Avvia la prova</button>
+<ol id="out"></ol>
+<script>
+const N='https://ntfy.sh',T='diag-'+Math.random().toString(36).slice(2,12);
+const out=document.getElementById('out');
+const line=(t,c,d)=>{const l=document.createElement('li');l.innerHTML=(c?'<b class="'+c+'">':'<b>')+t+'</b>'+(d?'<small>'+d+'</small>':'');out.append(l);return l};
+async function tryit(name,fn){try{const r=await fn();line(name+': '+(r.type==='opaque'?'partito (risposta nascosta)':(r.ok?'OK':'errore '+r.status)),r.ok||r.type==='opaque'?'ok':'no')}
+  catch(e){line(name+': bloccato','no',String(e&&e.message||e))}}
+document.getElementById('go').onclick=async()=>{
+  out.textContent='';line('Argomento di prova',null,T);line('Dispositivo',null,navigator.userAgent);
+  await tryit('1 JSON',()=>fetch(N+'/',{method:'POST',body:JSON.stringify({topic:T,message:'uno',title:'Marco'})}));
+  await tryit('2 POST indirizzo',()=>fetch(N+'/'+T+'?title=Marco',{method:'POST',body:'due'}));
+  await tryit('3 GET',()=>fetch(N+'/'+T+'/publish?message=tre&title=Marco',{cache:'no-store'}));
+  await tryit('4 GET nascosto',()=>fetch(N+'/'+T+'/publish?message=quattro&title=Marco',{mode:'no-cors',cache:'no-store'}));
+  await tryit('5 Ricezione',()=>fetch(N+'/'+T+'/json?poll=1&since=all',{cache:'no-store'}).then(async r=>{
+    const t=await r.text();const got=t.split('\n').filter(Boolean).map(x=>{try{return JSON.parse(x).message}catch(e){return ''}}).filter(Boolean);
+    line('Arrivati davvero: '+(got.length?got.join(', '):'nessuno'),got.length?'ok':'no');return r}));
+};
+</script></body></html>
