@@ -6,9 +6,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Casa">
+<meta name="apple-mobile-web-app-title" content="Lavagna">
+<link rel="apple-touch-icon" href="icona-lavagna.png">
+<link rel="icon" href="icona-lavagna.png">
 <meta name="theme-color" content="#0a2540">
-<title>Pannello di casa</title>
+<title>Lavagna</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
@@ -50,63 +52,102 @@ label{display:grid;gap:6px;font-weight:700}
 </section>
 
 <style>
-#panel{min-height:100vh;display:grid;gap:24px;padding:28px 32px;grid-template-columns:minmax(0,1fr);grid-template-areas:"clk" "next" "list" "foot"}
-@media (min-width:900px){#panel{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto 1fr auto;grid-template-areas:"clk clk" "next list" "foot foot";height:100vh}}
-#clk{grid-area:clk;display:flex;flex-wrap:wrap;align-items:center;column-gap:clamp(24px,4vw,56px);row-gap:4px}
+#panel{min-height:100vh;height:100vh;display:grid;gap:24px;padding:28px 32px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;grid-template-areas:"clk" "next" "foot"}
+#clk{grid-area:clk;display:flex;flex-wrap:nowrap;align-items:center;column-gap:clamp(24px,4vw,56px);row-gap:4px}
 #clock{font-size:clamp(88px,15vw,190px);font-weight:700;line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-#date{font-size:clamp(36px,5.2vw,66px);line-height:1.08;color:var(--sky);font-weight:700}
+#date{white-space:nowrap;flex:none;font-size:clamp(36px,5.2vw,66px);line-height:1.08;color:var(--sky);font-weight:700}
 #date span{display:block;font-weight:400;color:var(--ink)}
-#next{grid-area:next;align-self:start;background:var(--sky);color:var(--dark);border-radius:28px;padding:26px 28px}
-#next span{font-size:22px;display:block}
-#next b{display:block;font-size:clamp(32px,4vw,50px);line-height:1.1;margin-top:4px}
-#lwrap{grid-area:list;display:grid;grid-template-rows:auto 1fr;gap:12px;overflow:hidden}
-#lwrap h2{font-size:28px;color:var(--mut);font-weight:400}
-#today{list-style:none;margin:0;padding:0;display:grid;gap:12px;align-content:start;overflow:auto}
-#today li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--bg2);border-radius:20px;padding:18px 22px;font-size:26px;line-height:1.2}
-#today .t{font-weight:700;font-variant-numeric:tabular-nums;font-size:30px}
-#today .n{display:block;font-size:19px;color:var(--mut);margin-top:4px}
-#today .s{font-size:19px;color:var(--mut);text-align:end}
-#today .ic{color:var(--sky);margin-right:8px;vertical-align:-3px}
-#today li.done{opacity:.55}
-#today li.done .s{color:var(--sky)}
-#today li.late{box-shadow:inset 0 0 0 3px var(--pink)}
-#today li.late .s{color:var(--pink);font-weight:700}
-#today .empty{display:block;color:var(--mut);background:none;padding:0}
-#foot{grid-area:foot;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-#foot .fb{min-height:76px;font-size:26px;padding:0 34px}
-#okb{border:2px solid var(--sky)}
+#mid{grid-area:next;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center;min-height:0}
+#mid.two{grid-template-columns:minmax(0,65fr) minmax(0,35fr);align-items:stretch}
+#next{align-self:center;background:var(--sky);color:var(--dark);border-radius:28px;padding:30px 36px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+#next .h{font-size:clamp(28px,4vw,46px);font-weight:700;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:14px}
+#next b{display:block;font-size:clamp(44px,7vw,84px);line-height:1.02;text-transform:uppercase}
+#next .n{font-size:clamp(24px,3vw,34px)}
+#mid.two #next{align-self:stretch;padding:28px 30px}
+#mid.two #next .h{font-size:clamp(26px,3.4vw,40px)}
+#mid.two #next b{font-size:clamp(44px,6.6vw,84px)}
+#mid.two #next.free b{font-size:clamp(32px,4vw,48px)}
+#msgs{background:var(--bg2);border-radius:28px;padding:22px 26px;display:flex;flex-direction:column;gap:14px;overflow:hidden;min-height:0}
+#msgs h3{margin:0;font-size:20px;color:var(--mut);display:flex;align-items:center;gap:10px}
+#msgs h3 i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+#msgs.person h3{font-size:clamp(22px,2.5vw,26px);color:var(--c);white-space:nowrap}
+#msgs.person h3 i{width:18px;height:18px}
+#msgs ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+#msgs li{font-size:clamp(20px,2.2vw,24px);line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#msgs li b{color:var(--sky);margin-right:8px}
+#msgs .none{color:var(--mut);font-size:22px;margin:0}
+#msgs.person{box-shadow:inset 0 0 0 3px var(--c)}
+#msgs .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:auto;flex:none}
+#msgs .bar i{display:block;height:100%;background:var(--c);animation:shrink linear forwards}
+@keyframes shrink{from{width:100%}to{width:0}}
+#next.late{background:var(--yel);color:#1b1400}
+#next.free{background:var(--bg2);color:var(--ink)}
+#next.free b{font-size:clamp(36px,5vw,60px);text-transform:none}
+#foot{grid-area:foot;display:flex;gap:24px;align-items:center}
+#fam{margin-left:auto;display:flex;gap:22px;align-items:flex-start}
+#famlbl{align-self:flex-start;height:84px;display:flex;align-items:center;gap:10px;font-size:24px;font-weight:700;color:var(--ink);white-space:nowrap}
+#famlbl svg{flex:none}
+.fam{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;min-height:0;padding:0;color:var(--ink);font-size:20px}
+#fam .av{width:84px;border-width:4px;border-color:var(--c);font-size:40px;background:var(--c)}
+.fam[aria-pressed=true] .av{box-shadow:0 0 0 4px #fff}
+#sys{flex:none;margin-left:auto;align-self:flex-start;display:flex;align-items:center;gap:6px}
+#foot .fb{min-height:88px;font-size:28px;padding:0 30px}
 #callb{background:var(--pink);color:#2b0010}
-#net{margin-left:auto;font-size:17px;color:var(--mut);display:flex;align-items:center;gap:8px}
+#foot #callb{min-height:100px;font-size:31px;padding:0 30px}
+#net{font-size:17px;color:var(--mut);display:flex;align-items:center;gap:8px}
 #net i{width:12px;height:12px;border-radius:50%;background:var(--pink)}
-#net.on i{background:var(--sky)}
+#net.on i{background:#3ddc84;box-shadow:0 0 6px #3ddc84}
+#nett{opacity:.3}
 #gear{min-height:52px;width:52px;padding:0;background:none;color:var(--mut);opacity:.6}
-#sbar{position:fixed;left:0;right:0;top:0;z-index:5;background:var(--yel);color:#1b1400;font-weight:700;font-size:22px;text-align:center;padding:14px calc(16px + env(safe-area-inset-right)) 14px calc(16px + env(safe-area-inset-left));padding-top:calc(14px + env(safe-area-inset-top))}
+#sbar{position:fixed;inset:0;z-index:5;background:var(--bg);color:var(--yel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;font-weight:700;font-size:clamp(54px,9vw,104px);line-height:1.08;padding:32px;cursor:pointer}
+#sbar small{font-size:clamp(28px,3.8vw,44px);font-weight:400;color:#fff}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;background:#fff;color:var(--dark);font-weight:700;font-size:22px;padding:16px 26px;border-radius:16px;box-shadow:0 10px 40px #0008;max-width:90vw;text-align:center}
 </style>
 <section id="panel" class="hide">
-  <div id="clk"><div id="clock">--:--</div><div id="date"></div></div>
-  <div id="next"></div>
-  <div id="lwrap"><h2>Oggi</h2><ol id="today"></ol></div>
+  <div id="clk"><div id="clock">--:--</div><div id="date"></div>
+    <div id="sys"><span id="net"><i></i><span id="nett">Collegamento…</span></span>
+      <button id="gear" aria-label="Impostazioni (tieni premuto)"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    </div>
+  </div>
+  <div id="mid"><div id="next"></div><div id="msgs" class="hide"></div></div>
   <div id="foot">
-    <button id="okb" class="fb">Sto bene</button>
     <button id="callb" class="fb">Chiamami</button>
-    <span id="net"><i></i><span id="nett">Collegamento…</span></span>
-    <button id="gear" aria-label="Impostazioni (tieni premuto)"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    <div id="fam"></div>
   </div>
 </section>
-<div id="sbar" class="hide">Suoni spenti: tocca lo schermo per attivarli</div>
+<div id="sbar" class="hide" role="button">TOCCA QUI<small>per accendere i suoni della lavagna</small></div>
 
 <style>
 .ov{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:48px calc(40px + env(safe-area-inset-right)) 48px calc(40px + env(safe-area-inset-left));overflow:auto}
-#alert{background:var(--yel);color:#1b1400;animation:pulse 2.4s ease-in-out infinite}
+#alert{display:grid;grid-template-columns:minmax(0,1fr);padding:0;gap:0}
+#alert .ya{background:var(--yel);color:#1b1400;animation:pulse 2.4s ease-in-out infinite;display:flex;flex-direction:column;justify-content:space-between;gap:26px;overflow:auto;
+  padding:calc(64px + env(safe-area-inset-top)) calc(40px + env(safe-area-inset-right)) calc(64px + env(safe-area-inset-bottom)) calc(40px + env(safe-area-inset-left))}
 @keyframes pulse{50%{background:#ffeb9a}}
-#alert .k{font-size:30px;font-weight:700;display:flex;gap:14px;align-items:center}
-#alert h2{font-size:clamp(46px,7.5vw,96px);line-height:1.02}
+#alert .ya.flash{animation:flash 1.2s linear infinite}
+@keyframes flash{0%,49%{background:var(--yel);color:#1b1400}50%,100%{background:#1b1400;color:var(--yel)}}
+#alert .ya.flash #adone{animation:flashBtn 1.2s linear infinite}
+@keyframes flashBtn{0%,49%{background:#1b1400;color:var(--yel)}50%,100%{background:var(--yel);color:#1b1400;box-shadow:inset 0 0 0 4px #1b1400}}
+#apend{display:none}
+#alert.split{grid-template-columns:minmax(0,60fr) minmax(0,40fr)}
+#alert.split #apend{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:24px;background:var(--sky);color:var(--dark);cursor:pointer;
+  padding:calc(40px + env(safe-area-inset-top)) calc(32px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) 32px}
+@media (orientation:portrait){#alert.split{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,60fr) minmax(0,40fr)}
+  #alert.split .ya{padding-top:calc(40px + env(safe-area-inset-top));padding-bottom:32px}
+  #alert.split #apend{padding:28px 32px calc(28px + env(safe-area-inset-bottom))}}
+#alert.split .ya{padding-top:calc(44px + env(safe-area-inset-top));padding-bottom:44px}
+#alert.split h2{font-size:clamp(46px,7vw,96px)}
+#alert.split #adone{min-height:130px;min-width:min(100%,420px)}
+#apfrom{font-size:clamp(32px,4.4vw,56px);font-weight:700;line-height:1.1}
+#aplater{font-size:clamp(24px,3vw,36px)}
+#aphint{font-size:clamp(34px,5vw,60px);font-weight:700;line-height:1.15}
+#alert .top{display:grid;gap:36px}
+#alert .btns{justify-content:center}
+#alert .k{font-size:clamp(30px,4vw,44px);font-weight:700;display:flex;gap:14px;align-items:center}
+#alert h2{font-size:clamp(60px,10vw,120px);line-height:1;text-transform:uppercase}
 #alert p{font-size:clamp(26px,3.2vw,40px);margin:0}
 .big{min-height:116px;font-size:clamp(32px,4.2vw,50px);border-radius:28px;padding:0 52px}
 .btns{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
-#adone{background:#1b1400;color:var(--yel)}
-#asnz{background:transparent;border:3px solid #1b1400;color:#1b1400;min-height:84px;font-size:26px}
+#adone{background:#1b1400;color:var(--yel);min-height:160px;min-width:min(100%,560px);font-size:clamp(48px,7vw,72px)}
 #msg{background:#fff;color:var(--bg)}
 #msg h2{font-size:clamp(48px,7.5vw,96px);line-height:1.02}
 #msg .k{font-size:28px;color:#2a5585}
@@ -118,23 +159,99 @@ label{display:grid;gap:6px;font-weight:700}
 @keyframes blink{50%{background:#2f6db3;transform:scale(1.03)}}
 #mtextv{font-size:clamp(36px,5.6vw,68px);line-height:1.15;white-space:pre-wrap;overflow-wrap:anywhere}
 #mread{background:var(--bg);color:#fff}
+#hist{background:#fff;color:var(--bg);justify-content:flex-start;gap:20px}
+#hist h2{font-size:clamp(40px,6vw,72px)}
+#hlist{list-style:none;margin:0;padding:0;display:grid;gap:14px;flex:1;overflow:auto;align-content:start}
+#hlist li{background:#eef4fb;border-radius:22px;padding:20px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:center}
+#hlist .w{font-size:22px;color:#2a5585;font-weight:700}
+#hlist .x{grid-column:1;font-size:clamp(26px,3.4vw,38px);line-height:1.2;white-space:pre-wrap;overflow-wrap:anywhere}
+#hlist button{grid-column:2;grid-row:1/3;background:var(--sky);color:var(--dark);min-height:72px;font-size:22px;padding:0 22px}
+#hlist .none{display:block;background:none;font-size:30px;color:#2a5585;padding:0}
+#hclose{background:var(--bg);color:#fff}
 
 #pset{background:var(--bg);color:var(--ink)}
+.avw{position:relative;flex:none}
+.av.p-b img.n,.av.p-b img.o,.av.p-c img.n,.av.p-c img.o,.av.p-h img.n,.av.p-h img.o{opacity:0}
+.av.p-b img.b0,.av.p-b img.b1,.av.p-c img.c0,.av.p-c img.c1,.av.p-h img.h0,.av.p-h img.h1{opacity:1}
+.av img.h1{transform-origin:13% 75.5%}.av img.b1{transform-origin:14% 68%}.av img.c1{transform-origin:9% 49.5%}
+.av.wave img.h1{animation:wv .8s ease-in-out 4}
+@keyframes wv{25%{transform:rotate(-11deg)}75%{transform:rotate(11deg)}}
+.av.ding img.c1{animation:dg .5s ease-in-out 3}
+@keyframes dg{25%{transform:rotate(-11deg)}75%{transform:rotate(11deg)}}
+.av.knock img.b1{animation:kn .34s ease-in-out 3}
+@keyframes kn{50%{transform:scale(1.2) translate(2%,-1%)}}
+.shake{animation:shk .34s linear 3!important}
+@keyframes shk{0%,40%,100%{transform:none}52%{transform:translate(7px,4px)}66%{transform:translate(-6px,-3px)}82%{transform:translate(4px,1px)}}
+#intro{position:fixed;inset:0;z-index:15;background:#fff;color:var(--bg);display:grid;justify-items:center;align-content:center;gap:24px;overflow:hidden;text-align:center}
+#intro .av{width:min(68vmin,620px);border-width:10px;will-change:transform;animation:near 4s ease-in-out both}
+#intro.hello .av{animation:pop .9s cubic-bezier(.2,1.2,.5,1) both}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+@keyframes near{0%{transform:scale(.1);opacity:0}8%{opacity:1}42%{transform:scale(1.75)}54%{transform:scale(1.8) translateX(4%) rotate(3deg)}68%{transform:scale(1.8) translateX(-4%) rotate(-3deg)}76%{transform:scale(1.75)}94%,100%{transform:none}}
+#iavs{display:flex;justify-content:center;gap:24px}
+#intro.hello.g2 .av{width:min(42vw,58vh)}#intro.hello.g3 .av{width:min(29vw,52vh)}
+#intro.scena{background:#cfe6fa;align-content:space-between;gap:0;padding-top:env(safe-area-inset-top)}
+#scena{position:relative;width:min(100vw,calc(72vh*16/9));aspect-ratio:16/9;order:2;align-self:end}
+#scena img{position:absolute;inset:0;width:100%;height:100%}
+#intro.scena #iavs{display:none}#intro.scena #introt{font-size:clamp(60px,11vw,120px);align-self:center;padding-top:20px}
+#scena.wave .l{animation:wv .8s ease-in-out 4}#scena.wave .r{animation:wv .8s .12s ease-in-out 4 reverse}
+#introt{font-size:clamp(36px,6vw,70px);font-weight:700;line-height:1.1;padding:0 24px;animation:late 4s both}
+#intro.hello #introt{animation:none}
+@keyframes late{0%,88%{opacity:0}100%{opacity:1}}
+#aavs{display:flex;gap:16px;flex:none}
+#alert.split #aavw2{display:none}
+#aavs .av{width:clamp(110px,15vw,170px);border-color:#1b1400}
+#aavw.ding .bell{animation:ding 1.3s ease-in-out}
+@keyframes ding{15%,45%,75%{transform:rotate(24deg)}30%,60%,90%{transform:rotate(-24deg)}}
+#alert .k .ic{flex:none}
+#alert.split .kr .k{font-size:clamp(24px,3vw,38px);line-height:1.15}
+#alert .kr{display:flex;justify-content:space-between;align-items:center;gap:24px}
+#alert.split .kr #aavw{margin-right:12px}
+#apend .av{width:clamp(120px,17vw,190px);border-color:#fff}
+#alert .ya>*{flex:none}
+@media (max-height:900px){#alert .top{gap:20px}#alert .ya{padding-top:calc(32px + env(safe-area-inset-top));padding-bottom:calc(32px + env(safe-area-inset-bottom));gap:20px}#alert:not(.split) h2{font-size:clamp(56px,8.4vw,96px)}#alert:not(.split) #adone{min-height:136px}}
+/* ---------- avatar ---------- */
+#msg{justify-content:flex-start}
+#msg .mtop{margin-top:auto;display:flex;align-items:center;gap:clamp(20px,4vw,48px)}
+#msg #mchoose,#msg #mafter{margin-bottom:auto}
+#msg .mtop>div:last-child{display:grid;gap:14px}
+.av{position:relative;flex:none;width:clamp(150px,27vw,300px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#cfe6fa;border:6px solid var(--sky);display:grid;place-items:center;font-size:clamp(80px,14vw,150px);font-weight:700;color:var(--bg)}
+#msg.open .av{width:clamp(130px,19vw,210px)}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.av img.on{opacity:1}
+.av.talk{border-color:var(--pink)}
+#pset{justify-content:flex-start}
+#faces{display:grid;gap:14px;background:var(--bg2);border-radius:22px;padding:20px}
+#faces h3{margin:0;font-size:26px}
+#faces .f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#fdemo{background:var(--bg)}
+#flist{display:flex;flex-wrap:wrap;gap:12px}
+#flist>div{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:16px;padding:8px 12px}
+#flist img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+
 #pset h2{font-size:40px}
 #pset p{margin:0;color:var(--mut);font-size:20px}
 </style>
 <div id="alert" class="ov hide" role="alertdialog" aria-labelledby="atitle">
-  <div class="k" id="akind"></div>
-  <h2 id="atitle"></h2>
-  <p id="anote"></p>
-  <div class="btns">
-    <button id="adone" class="big">Fatto</button>
-    <button id="asnz">Ricordamelo tra 10 minuti</button>
+  <div class="ya">
+    <div class="top">
+      <div class="kr"><div class="k" id="akind"></div><div id="aavs"><div class="avw" id="aavw"><div class="av" id="aav" aria-hidden="true"></div></div><div class="avw hide" id="aavw2"><div class="av" id="aav2" aria-hidden="true"></div></div></div></div>
+      <h2 id="atitle"></h2>
+      <p id="anote"></p>
+    </div>
+    <div class="btns">
+      <button id="adone" class="big">Fatto</button>
+    </div>
+  </div>
+  <div id="apend" role="button" tabindex="0" aria-label="Messaggio in attesa">
+    <div class="av" id="apav" aria-hidden="true"></div>
+    <div id="apfrom"></div>
+    <div id="aplater">Lo leggi dopo</div>
+    <div id="aphint" class="hide"></div>
   </div>
 </div>
 <div id="msg" class="ov hide" role="alertdialog" aria-labelledby="mfrom">
-  <h2 id="mfrom"></h2>
-  <div class="k" id="mtime"></div>
+  <div class="mtop"><div class="avw" id="mavw"><div class="av" id="mav" aria-hidden="true"></div></div><div><h2 id="mfrom"></h2>
+  <div class="k" id="mtime"></div></div></div>
   <div id="mtextv" class="hide"></div>
   <div class="btns two" id="mchoose">
     <button id="mshow" class="big"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Leggilo</button>
@@ -145,6 +262,12 @@ label{display:grid;gap:6px;font-weight:700}
     <button id="magain" class="big"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>Riascoltalo</button>
   </div>
 </div>
+<div id="intro" class="hide" aria-hidden="true"><div id="iavs"><div class="av" id="iav"></div><div class="av hide" id="iav2"></div><div class="av hide" id="iav3"></div></div><div id="introt"></div><div id="scena" class="hide"></div></div>
+<div id="hist" class="ov hide" role="dialog" aria-labelledby="htitle">
+  <h2 id="htitle">Ultimi messaggi</h2>
+  <ol id="hlist"></ol>
+  <div class="btns"><button id="hclose" class="big">Chiudi</button></div>
+</div>
 <div id="pset" class="ov hide">
   <h2>Impostazioni del pannello</h2>
   <p id="pcode"></p>
@@ -152,6 +275,12 @@ label{display:grid;gap:6px;font-weight:700}
     <button id="ptest" class="pri">Prova il suono</button>
     <button id="pexit">Esci dalla modalità pannello</button>
     <button id="pclose">Chiudi</button>
+  </div>
+  <div id="faces">
+    <h3>Volti di chi scrive</h3>
+    <p>Le immagini restano solo su questo dispositivo. Scegli il file del volto, per esempio volto-marco.json.</p>
+    <div id="flist"></div>
+    <label>File del volto <input type="file" id="ffile"></label>
   </div>
 </div>
 
@@ -181,7 +310,7 @@ label{display:grid;gap:6px;font-weight:700}
 
   <div class="card">
     <h2>Nuovo messaggio per il pannello</h2>
-    <label>Il tuo nome <input id="me" placeholder="es. Marco, oppure Giulia" autocomplete="off"></label>
+    <label>Il tuo nome <input id="me" placeholder="es. Marco, oppure Laura" autocomplete="off"></label>
     <p class="small">Sul pannello comparirà "Messaggio da" seguito da questo nome. Ogni telefono ha il suo.</p>
     <textarea id="mtext" rows="3" placeholder="Scrivi il messaggio…"></textarea>
     <div class="row"><button id="msend" class="pri">Invia al pannello</button></div>
@@ -206,7 +335,9 @@ label{display:grid;gap:6px;font-weight:700}
 
   <div class="card">
     <h2>Impostazioni</h2>
-    <label>Chi riceve "Sto bene" e "Chiamami" <input id="sender" placeholder="es. Marco e Giulia"></label>
+    <label>Nome sul pulsante "Fatti chiamare da…" <input id="sender" placeholder="es. Marco"></label>
+    <label>Familiari con il pulsante-avatar sulla Lavagna <input id="family" placeholder="es. Marco, Laura"></label>
+    <p class="small">Nomi separati da una virgola, scritti come ognuno li mette in "Il tuo nome".</p>
     <label>Avvisami se non conferma entro (minuti) <input id="miss" type="number" min="5" max="180" step="5" inputmode="numeric"></label>
     <div><b>Argomento da seguire nell'app ntfy</b><div class="mono" id="ftopic"></div></div>
     <div class="row"><button id="copyt">Copia argomento</button><button id="reset">Cambia codice o ruolo</button></div>
@@ -218,6 +349,7 @@ label{display:grid;gap:6px;font-weight:700}
 <script>
 {
 const NTFY='https://ntfy.sh';
+const FDB='pc_volti';
 const $=s=>document.querySelector(s);
 const LS={get(k,d){try{const v=localStorage.getItem('pc_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pc_'+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -253,19 +385,27 @@ async function pub(topic,message,o={}){
 }
 async function flush(){const q=LS.get('outbox',[]);if(!q.length)return;const left=[];for(const b of q){if(!(await send(b)))left.push(b)}LS.set('outbox',left)}
 function sub(topic,since,onMsg,onState){
-  let es,timer,seen=Date.now();
+  /* flusso continuo (SSE); se cade, riprova a intervalli crescenti e intanto legge i messaggi con richieste singole.
+     onState: true collegato, null sto provando (primi 20 secondi), false non collegato */
+  let es,timer,seen=Date.now(),fails=0,lost=Date.now();
+  const last=()=>encodeURIComponent(LS.get('last_'+topic,null)||since);
+  const take=m=>{if(m.event&&m.event!=='message')return;LS.set('last_'+topic,m.id);onMsg(m)};
+  const up=()=>{seen=Date.now();lost=0;onState(true)};
+  const down=()=>{if(!lost)lost=Date.now();onState(Date.now()-lost<20000?null:false)};
+  const poll=async()=>{try{const r=await fetch(`${NTFY}/${encodeURIComponent(topic)}/json?poll=1&since=${last()}`,{cache:'no-store'});if(!r.ok)return false;
+    for(const l of (await r.text()).split('\n')){if(!l.trim())continue;let m;try{m=JSON.parse(l)}catch(x){continue}take(m)}return true}catch(e){return false}};
   const open=()=>{
-    if(es)es.close();
-    const last=LS.get('last_'+topic,null);
-    es=new EventSource(`${NTFY}/${encodeURIComponent(topic)}/sse?since=${encodeURIComponent(last||since)}`);
-    es.onopen=()=>{seen=Date.now();onState(true)};
-    es.addEventListener('keepalive',()=>{seen=Date.now()});
-    es.onmessage=e=>{seen=Date.now();let m;try{m=JSON.parse(e.data)}catch(x){return}if(m.event&&m.event!=='message')return;LS.set('last_'+topic,m.id);onMsg(m)};
-    es.onerror=()=>{onState(false);es.close();clearTimeout(timer);timer=setTimeout(open,5000)};
+    clearTimeout(timer);if(es)es.close();
+    const me=es=new EventSource(`${NTFY}/${encodeURIComponent(topic)}/sse?since=${last()}`);
+    me.onopen=()=>{fails=0;up()};
+    me.addEventListener('keepalive',()=>{seen=Date.now()});
+    me.onmessage=e=>{seen=Date.now();let m;try{m=JSON.parse(e.data)}catch(x){return}take(m)};
+    me.onerror=async()=>{if(me!==es)return;me.close();fails++;clearTimeout(timer);timer=setTimeout(open,[3000,5000,10000,20000][fails-1]||30000);
+      if(fails>1&&await poll()){if(me===es)up()}else if(me===es&&me.readyState!==1)down()};
   };
   open();
-  setInterval(()=>{if(Date.now()-seen>150000){onState(false);seen=Date.now();open()}},30000);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&es&&es.readyState!==1)open()});
+  setInterval(()=>{if(Date.now()-seen>150000){down();seen=Date.now();open()}},30000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&es&&es.readyState!==1){fails=0;open()}});
 }
 
 /* ---------- audio ---------- */
@@ -281,12 +421,87 @@ function beep(){
   if(!ac)return;try{ac.resume();const t0=ac.currentTime;
   [[0,880],[.38,880],[.76,1175]].forEach(([o,f])=>{const os=ac.createOscillator(),g=ac.createGain();os.type='triangle';os.frequency.value=f;g.gain.setValueAtTime(.0001,t0+o);g.gain.exponentialRampToValueAtTime(.9,t0+o+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+o+.32);os.connect(g).connect(ac.destination);os.start(t0+o);os.stop(t0+o+.34)})}catch(e){}
 }
-function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='it-IT';u.rate=.9;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('it'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+let utt=null;
+function say(t,face){talk(false);try{speechSynthesis.cancel();const u=utt=new SpeechSynthesisUtterance(t);if(face){const end=()=>{if(utt===u)talk(false,true)};u.onstart=()=>{if(utt===u)talk(true,false,t.length*130+5000)};u.onend=end;u.onerror=end}u.lang='it-IT';u.rate=.9;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('it'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 let ring=null;
-function startRing(text,every){stopRing();let n=0;const go=()=>{beep();if(n%3===0)setTimeout(()=>say(text),1300);n++};go();ring=setInterval(go,every)}
-function stopRing(){clearInterval(ring);ring=null;try{speechSynthesis.cancel()}catch(e){}}
+let ringEnd=null;
+let annT=null;
+/* suono dell'attività: beep ogni "every" ms, annuncio a voce ogni 3 beep (saltato mentre è a schermo il suggerimento "Prima...") */
+function startRing(text,every,maxMs){stopRing();let n=0;const go=()=>{const bell=cur&&cur.type==='a'&&cur.second;if(bell){dindon();again($('#aav'),'ding');again($('#aav2'),'ding')}else beep();if(n%3===0&&!hintT){clearTimeout(annT);annT=setTimeout(()=>{annT=null;if(!hintT)say(text)},1300)}n++};go();ring=setInterval(go,every);if(maxMs)ringEnd=setTimeout(()=>{clearInterval(ring);ring=null},maxMs)}
+function stopRing(){talk(false);clearInterval(ring);ring=null;clearTimeout(ringEnd);clearTimeout(annT);annT=null;try{speechSynthesis.cancel()}catch(e){}}
+/* suono dei messaggi: 5 beep ogni 6 s (voce solo al primo), pausa di 10 minuti, altri 5 beep, poi silenzio.
+   Dalle 22:00 alle 8:00 i messaggi compaiono senza suonare. */
+const MSG_BEEPS=5,MSG_EVERY=6000,MSG_PAUSE=10*60000;
+const isQuiet=(d=new Date())=>{const h=d.getHours();return h>=22||h<8};
+let msgT=[];
+function stopMsgRing(){endIntro();msgT.forEach(clearTimeout);msgT=[]}
+function startMsgCycle(m){
+  stopMsgRing();m.cycle='run';m.cday=dkey();saveQ();
+  const block=start=>{msgT.push(setTimeout(()=>{if(!isQuiet())intro(fromOf(m))},start));for(let i=0;i<MSG_BEEPS;i++)msgT.push(setTimeout(()=>{if(isQuiet()){stopMsgRing();return}knock();if(i===0)msgT.push(setTimeout(()=>say(`Hai un messaggio da ${fromOf(m)}`),1300))},start+INTRO_MS+i*MSG_EVERY))};
+  const second=INTRO_MS+(MSG_BEEPS-1)*MSG_EVERY+MSG_PAUSE;
+  block(0);block(second);
+  msgT.push(setTimeout(()=>{m.cycle='done';saveQ();msgT=[]},second+INTRO_MS+(MSG_BEEPS-1)*MSG_EVERY+2000));
+}
 let wl=null;
 async function wake(){try{if(navigator.wakeLock&&(!wl||wl.released))wl=await navigator.wakeLock.request('screen')}catch(e){}}
+
+/* ---------- avatar ----------
+   Tre immagini per persona (n normale, s sorriso, o bocca aperta) in IndexedDB, separate dai dati
+   del pannello: se mancano o si rompono, compare l'iniziale e tutto il resto funziona uguale. */
+let FACES={},talkT=null,talkEnd=null;const POSES=['n','o','b0','b1','c0','c1','h0','h1','l','r'];
+const fkey=s=>String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function fdb(mode,fn){return new Promise((ok,no)=>{try{const r=indexedDB.open(FDB,1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'k'});r.onerror=()=>no(r.error);
+  r.onsuccess=()=>{const db=r.result,tx=db.transaction('f',mode),q=fn(tx.objectStore('f'));tx.oncomplete=()=>{db.close();ok(q.result)};tx.onerror=tx.onabort=()=>{db.close();no(tx.error)}}}catch(e){no(e)}})}
+async function loadFaces(){try{const a=await fdb('readonly',s=>s.getAll());const m={};a.forEach(f=>m[f.k]=f);FACES={...FACES,...m}}catch(e){}}
+const play=(s,c)=>{const e=$(s);e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
+function setFace(x,b=$('#mav')){const i=b.querySelector('img.'+x);if(!i)return;b.querySelectorAll('img').forEach(y=>y.classList.toggle('on',y===i))}
+function drawFace(name,b=$('#mav')){const f=FACES[fkey(name)],key=fkey(name)+(f?f.v||1:0);if(b.dataset.k===key)return;b.dataset.k=key;b.classList.remove('talk');b.textContent=(String(name).trim()[0]||'?').toUpperCase();
+  if(!f)return;for(const x of POSES){if(!f[x]||x==='l'||x==='r')continue;const i=new Image();i.className=x;i.alt='';i.onerror=()=>i.remove();i.src=f[x];const pv=f.piv&&f.piv[x[0]];if(x[1]==='1'&&Array.isArray(pv)&&pv.length===2&&pv.every(Number.isFinite))i.style.transformOrigin=pv[0]+'% '+pv[1]+'%';b.append(i)}setFace('n',b)}
+/* posa: b bussa, c campanella, h saluto, '' normale. Se manca l'immagine resta il volto normale */
+function pose(b,x){b.classList.remove('p-b','p-c','p-h');if(x&&b.querySelector('img.'+x+'0'))b.classList.add('p-'+x)}
+const again=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
+let introT=[];
+const SCENA='buongiorno';
+function drawScene(){const f=FACES[SCENA],b=$('#scena');if(!f||!f.scena)return false;if(b.dataset.v!==String(f.v)){b.dataset.v=f.v;b.textContent='';
+  for(const x of ['n','l','r'])if(f[x]){const i=new Image();i.className=x;i.alt='';i.src=f[x];const p=f.piv&&f.piv[x];if(Array.isArray(p)&&p.length===2&&p.every(Number.isFinite))i.style.transformOrigin=p[0]+'% '+p[1]+'%';b.append(i)}}
+  return true}
+function endIntro(){introT.forEach(clearTimeout);introT=[];$('#intro').classList.add('hide')}
+/* entrata a tutto schermo: un tocco la salta, e se arriva una medicina si chiude subito */
+function intro(name,hello){endIntro();const b=$('#iav');const sc=!!hello&&drawScene();if((!sc&&!FACES[fkey(name)])||matchMedia('(prefers-reduced-motion:reduce)').matches)return false;
+  drawFace(name,b);pose(b,hello?'h':'');b.classList.remove('knock','wave');$('#introt').textContent=hello?'Buongiorno!':`${name} ti ha scritto`;
+  const el=$('#intro'),more=hello?pals(name,'h').slice(0,2):[];el.classList.toggle('hello',!!hello);el.classList.toggle('scena',sc);$('#scena').classList.toggle('hide',!sc);$('#scena').classList.remove('wave');el.classList.toggle('g2',more.length===1);el.classList.toggle('g3',more.length===2);
+  ['#iav2','#iav3'].forEach((q,i)=>{const e=$(q);e.classList.toggle('hide',!more[i]);e.classList.remove('wave');if(more[i]){drawFace(more[i],e);pose(e,'h')}});el.classList.remove('hide','shake');
+  if(hello){introT.push(setTimeout(()=>{again($('#scena'),'wave');again(b,'wave');more.forEach((_,i)=>again($(i?'#iav3':'#iav2'),'wave'))},900),setTimeout(()=>say('Buongiorno!'),1000),setTimeout(endIntro,5000))}
+  else introT.push(setTimeout(()=>pose(b,'b'),3350),setTimeout(endIntro,7600));
+  return true}
+const INTRO_MS=4100;
+/* chi altro ha un volto con quella posa (c campanella, h saluto), oltre a "name" */
+const pals=(name,x)=>Object.values(FACES).filter(f=>f[x+'0']&&f.k!==fkey(name)).sort((a,b)=>a.name.localeCompare(b.name)).map(f=>f.name);
+/* secondo avviso: suonano la campanella in due, se c'e' un altro volto */
+function bellFaces(){const on=cur&&cur.type==='a'&&cur.second,p=on?pals(who(),'c')[0]:null;pose($('#aav'),on?'c':'');$('#aavw2').classList.toggle('hide',!p);if(p){drawFace(p,$('#aav2'));pose($('#aav2'),'c')}}
+/* bussa: pugno, schermo che trema e toc-toc insieme */
+function knock(){const open=!$('#intro').classList.contains('hide');pose($('#mav'),'b');again($('#mav'),'knock');if(open)again($('#iav'),'knock');again(open?$('#intro'):$('#msg'),'shake');toc()}
+function note(f,f2,t,len,vol,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+len*.6);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.02)}
+function toc(){if(!ac)return;try{ac.resume();const t=ac.currentTime+.15;for(const d of [0,.34,.68]){note(980,520,t+d,.11,.9,'triangle');note(1900,900,t+d,.05,.35,'square')}}catch(e){}}
+function dindon(){if(!ac)return;try{ac.resume();const t=ac.currentTime;for(const d of [0,.5,1])for(const [f,v] of [[1568,.6],[3136,.2]]){note(f,0,t+d,.45,v,'sine');note(f*.794,0,t+d+.25,.45,v,'sine')}}catch(e){}}
+function talk(on,smile,max){clearTimeout(talkT);clearTimeout(talkEnd);const b=$('#mav');b.classList.toggle('talk',!!on);
+  if(!on){setFace('n');return}pose(b,'');
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let o=true;setFace(calm?'n':'o');
+  if(!calm){const step=()=>{o=!o;setFace(o?'o':'n');talkT=setTimeout(step,o?110+Math.random()*130:70+Math.random()*130)};talkT=setTimeout(step,160)}
+  talkEnd=setTimeout(()=>talk(false),max)}
+function demoFace(k,x){const alt=k.charCodeAt(0)%2===0,h=alt?'#7a3f1d':'#3b3f46',m={n:'<path d="M84 146q16 5 32 0" fill="none" stroke="#7c3b34" stroke-width="5" stroke-linecap="round"/>',s:'<path d="M74 140q26 28 52 0z" fill="#fff" stroke="#7c3b34" stroke-width="4" stroke-linejoin="round"/>',o:'<ellipse cx="100" cy="148" rx="15" ry="13" fill="#7c2f36"/>'}[x];
+  return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="480" height="480"><rect width="200" height="200" fill="#cfe6fa"/>${alt?`<path d="M40 100q0-72 60-72t60 72v70H40z" fill="${h}"/>`:''}<path d="M30 200q8-34 70-34t70 34z" fill="${alt?'#d9577d':'#2f6db3'}"/><rect x="84" y="150" width="32" height="30" fill="#e2a783"/><path d="M52 96q0-52 48-52t48 52q0 72-48 72t-48-72z" fill="#f2bd9a"/><path d="M48 98q-4-64 52-64t52 64q-8-30-30-36-34 8-60-2-10 12-14 38z" fill="${h}"/><circle cx="80" cy="106" r="6" fill="#26313d"/><circle cx="120" cy="106" r="6" fill="#26313d"/><path d="M70 91q10-6 19 0M111 91q9-6 19 0" fill="none" stroke="${h}" stroke-width="5" stroke-linecap="round"/><path d="M100 110q-6 14 2 15" fill="none" stroke="#cf8f6c" stroke-width="4" stroke-linecap="round"/>${m}</svg>`)}
+function listFaces(){$('#flist').innerHTML=Object.values(FACES).map(f=>`<div><img src="${esc(f.n)}" alt=""><b>${esc(f.name)}</b><button data-fd="${esc(f.k)}">Elimina</button></div>`).join('')||'<p>Nessun volto salvato: si vede l\'iniziale del nome.</p>'}
+async function putFace(f){let ok=true;try{await fdb('readwrite',s=>s.put(f));await loadFaces()}catch(e){ok=false}
+  FACES[f.k]=f;listFaces();renderFam();toast(ok?'Volto salvato':'Volto caricato, ma questo browser non lo conserva: alla riapertura va ricaricato');return true}
+function initFaces(){
+  loadFaces().then(()=>{listFaces();renderFam()});
+  $('#ffile').onchange=async e=>{const file=e.target.files[0];if(!file)return;
+    try{const d=JSON.parse(await file.text());if(d.tipo!=='volto-pannello'||!d.name||!String(d.n).startsWith('data:image/'))throw 0;
+      const f={k:fkey(d.name),name:String(d.name),v:Date.now()};for(const x of POSES)if(String(d[x]||'').startsWith('data:image/'))f[x]=d[x];if(d.piv&&typeof d.piv==='object')f.piv=d.piv;if(d.scena)f.scena=true;await putFace(f)}
+    catch(x){toast(`"${file.name}" non è un file di volto: scegli volto-marco.json`)}e.target.value=''};
+  $('#flist').onclick=async e=>{const b=e.target.closest('[data-fd]');if(!b)return;try{await fdb('readwrite',s=>s.delete(b.dataset.fd))}catch(x){}delete FACES[b.dataset.fd];listFaces()};
+}
 
 /* ---------- setup ---------- */
 function showOnly(id){for(const s of ['#setup','#panel','#admin'])$(s).classList.toggle('hide',s!==id)}
@@ -307,14 +522,56 @@ const fmtD=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).to
 function items(){return (cfg?.items||[]).filter(a=>a.days&&a.days[wd()]&&inRange(a)).sort((a,b)=>a.t.localeCompare(b.t))}
 const who=()=>(cfg&&cfg.sender)||'la famiglia';
 const fromOf=m=>(m.title&&m.title!=='Messaggio'&&m.title!=='CONFIG')?m.title:who();
+/* Riquadro messaggi accanto alla prossima attività:
+   normalmente gli ultimi 3 messaggi letti (solo il testo, senza giorno e ora);
+   toccando il volto di un familiare, per 30 secondi i suoi ultimi messaggi. */
+const FAM_COLORS=['#8fd3ff','#ffb38a','#c9b6ff','#9fe6d0'];
+let person=null,personT=null,msgsKey='',famKey='';
+function family(){const f=cfg&&Array.isArray(cfg.family)?cfg.family.filter(Boolean):[];
+  if(f.length)return f;const seen=[];for(const h of hist().sort((a,b)=>b.time-a.time))if(!seen.includes(h.from))seen.push(h.from);return seen.slice(0,3)}
+const famColor=n=>FAM_COLORS[Math.max(0,family().findIndex(x=>fkey(x)===fkey(n)))%FAM_COLORS.length];
+function renderFam(){
+  const f=family(),k=f.join('|')+'#'+(person&&person.name)+'#'+f.map(n=>{const x=FACES[fkey(n)];return x?x.v:0}).join();
+  if(k===famKey)return;famKey=k;
+  $('#fam').innerHTML=(f.length?`<span id="famlbl">Vedi messaggi da<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>`:'')
+    +f.map(n=>`<button class="fam" data-n="${esc(n)}" aria-pressed="${!!(person&&person.name===n)}" style="--c:${famColor(n)}"><div class="av" aria-hidden="true"></div>${esc(n)}</button>`).join('');
+  $('#fam').querySelectorAll('.fam').forEach(b=>drawFace(b.dataset.n,b.querySelector('.av')));
+}
+function renderMsgs(){
+  const el=$('#msgs'),all=hist().sort((a,b)=>b.time-a.time);let html,cls,k;
+  if(person){
+    const mine=all.filter(h=>fkey(h.from)===fkey(person.name)).slice(0,4),left=Math.max(0,person.until-Date.now());
+    k='p|'+person.name+'|'+person.until+'|'+mine.map(h=>h.id).join();cls='person';
+    html=`<h3><i></i>Messaggi da ${esc(person.name)}</h3>`+(mine.length?`<ol>${mine.map(h=>`<li>${esc(h.message)}</li>`).join('')}</ol>`:`<p class="none">Nessun messaggio negli ultimi due giorni.</p>`)+`<div class="bar"><i style="animation-duration:${left}ms"></i></div>`;
+  }else{
+    const top=all.slice(0,3);k='a|'+top.map(h=>h.id).join();cls='';
+    html=top.length?`<h3>Ultimi messaggi</h3><ol>${top.map(h=>`<li><b>${esc(h.from)}</b>${esc(h.message)}</li>`).join('')}</ol>`:'';
+  }
+  const show=!!html;$('#mid').classList.toggle('two',show);
+  if(k===msgsKey)return;msgsKey=k;el.className=(show?'':'hide ')+cls;el.innerHTML=html;
+  if(person)el.style.setProperty('--c',famColor(person.name));
+}
+function showPerson(n){
+  clearTimeout(personT);person={name:n,until:Date.now()+30000};
+  personT=setTimeout(()=>{person=null;renderFam();renderMsgs()},30000);
+  renderFam();renderMsgs();
+}
 function renderPanel(){
-  const now=new Date(),d=day(),list=items();
-  $('#today').innerHTML=list.length?list.map(a=>{
-    const done=d.done[a.id],late=!done&&now>=at(a.t);
-    return `<li class="${done?'done':late?'late':''}"><span class="t">${esc(a.t)}</span><span>${a.kind==='med'?PILL:BELL}${esc(a.title)}${a.note||a.to?`<span class="n">${esc([a.note,a.to?(a.to===dkey()?'oggi è l\'ultimo giorno':'fino al '+fmtD(a.to)):''].filter(Boolean).join(' · '))}</span>`:''}</span><span class="s">${done?'fatto alle '+esc(done):late?'da fare':''}</span></li>`}).join('')
-    :`<li class="empty">${cfg?'Nessuna attività per oggi.':'In attesa del programma da '+esc(who())+'.'}</li>`;
-  const nx=list.find(a=>!d.done[a.id]&&at(a.t)>now);
-  $('#next').innerHTML=nx?`<span>Prossima attività alle ${esc(nx.t)}</span><b>${esc(nx.title)}</b>`:`<span>Prossima attività</span><b>${list.length&&list.every(a=>d.done[a.id])?'Per oggi hai fatto tutto':'Nessun\'altra per oggi'}</b>`;
+  renderFam();renderMsgs();
+  $('#callb').textContent=cfg&&cfg.sender?`Fatti chiamare da ${cfg.sender}`:'Fatti chiamare';
+  /* Una sola attività alla volta: la prima non ancora fatta, che sia in arrivo
+     o scaduta da meno di 3 ore. Quando la mamma tocca Fatto, compare la successiva. */
+  const now=new Date(),d=day(),list=items(),el=$('#next');
+  const nx=list.find(a=>!d.done[a.id]&&(now-at(a.t))/60000<=180);
+  if(!nx){
+    el.className='free';
+    el.innerHTML=`<b>${!cfg?'In attesa del programma':list.length&&list.every(a=>d.done[a.id])?'Per oggi hai fatto tutto':'Per oggi non c\'è altro'}</b>`;
+    return;
+  }
+  const late=now>=at(nx.t);
+  const info=[nx.note,nx.to?(nx.to===dkey()?'oggi è l\'ultimo giorno':'fino al '+fmtD(nx.to)):''].filter(Boolean).join(' · ');
+  el.className=late?'late':'';
+  el.innerHTML=`<span class="h">${nx.kind==='med'?PILL:BELL}${late?'Adesso':'alle '+esc(nx.t)}</span><b>${esc(nx.title)}</b>${info?`<span class="n">${esc(info)}</span>`:''}`;
 }
 function tick(){const n=new Date();$('#clock').textContent=hm(n);const w=n.toLocaleDateString('it-IT',{weekday:'long'}),dm=n.toLocaleDateString('it-IT',{day:'numeric',month:'long'});$('#date').innerHTML=`<span>${esc(w.charAt(0).toUpperCase()+w.slice(1))}</span>${esc(dm)}`}
 function check(){
@@ -327,26 +584,93 @@ function check(){
     if((d.snooze[a.id]||0)>now.getTime())continue;
     due.push(a);
   }
+  if(cur&&cur.type==='h'&&(msgQ.length||due.length))closeHist(false);
+  if(cur&&cur.type==='a'){
+    /* secondo avviso: quando parte la notifica "non confermata", l'avviso giallo ancora aperto torna a suonare */
+    const old=cur.day!==dkey();
+    if(old&&now-cur.due>180*60000){closeOv();return} /* avviso di ieri, oltre 3 ore: lascia il posto a quelli di oggi */
+    if(!cur.second&&(old||!d.done[cur.a.id])&&(now-cur.due)/60000>=(+cfg.miss||30)){
+      if(old)pub(tf(),`${cur.a.title} di ieri alle ${cur.a.t}: non ancora confermata`,{title:'Attività non confermata',priority:5,tags:['warning']});
+      secondAlert()}
+    syncSplit();return;
+  }
+  /* le attività hanno la precedenza: un messaggio aperto lascia il posto all'avviso giallo e va nel riquadro azzurro */
+  if(due.length){
+    if(cur&&cur.type==='m'){stopMsgRing();stopRing();$('#msg').classList.add('hide');cur=null}
+    if(!cur)showAlert(due[0]);
+    return;
+  }
+  if(cur&&cur.type==='m'){maybeMsgCycle();return}
   if(cur)return;
-  if(msgQ.length)return showMsg(msgQ[0]);
-  if(due.length)showAlert(due[0]);
+  if(msgQ.length)showMsg(msgQ[0]);
 }
+const saveQ=()=>LS.set('msgq',msgQ);
+/* riquadro azzurro accanto al giallo: c'è un messaggio non letto */
+function syncSplit(){
+  const m=msgQ[0],al=$('#alert');
+  if(!m){al.classList.remove('split');endHint();return}
+  al.classList.add('split');$('#apfrom').textContent=`Messaggio da ${fromOf(m)}`;drawFace(fromOf(m),$('#apav'));
+}
+/* tocco sull'azzurro: il messaggio non si apre, compare per 8 secondi cosa fare prima */
+let hintT=null;
+function showHint(){
+  if(!cur||cur.type!=='a'||hintT)return;            // tocchi ripetuti: niente voci sovrapposte
+  const a=cur.a,txt=a.kind==='med'?'Prima prendi la medicina, poi tocca Fatto':`Prima: ${a.title}. Poi tocca Fatto`;
+  $('#aphint').textContent=txt;$('#aphint').classList.remove('hide');$('#aplater').classList.add('hide');
+  $('#alert .ya').classList.add('flash');
+  clearTimeout(annT);annT=null;say(txt);
+  hintT=setTimeout(endHint,8000);
+}
+function endHint(){clearTimeout(hintT);hintT=null;$('#aphint').classList.add('hide');$('#aplater').classList.remove('hide');$('#alert .ya').classList.remove('flash')}
+/* ciclo di suoni del messaggio a schermo intero: parte se non è notte, non è già finito e il messaggio non è stato aperto */
+function maybeMsgCycle(){
+  if(!cur||cur.type!=='m'||cur.opened||msgT.length)return;
+  if((cur.m.cycle==='done'&&cur.m.cday===dkey())||isQuiet())return;
+  startMsgCycle(cur.m);
+}
+/* Suoni dell'avviso giallo:
+   1° avviso all'ora stabilita, suona per 10 minuti;
+   2° avviso quando a Marco parte "Attività non confermata" (30 minuti di solito), suona per altri 5 minuti;
+   poi silenzio, ma lo schermo resta giallo finché non si tocca Fatto. */
+const RING1=10*60000,RING2=5*60000;
+const alertText=a=>`${a.kind==='med'?'È ora della medicina. ':''}${a.title}. ${a.note||''}`;
 function showAlert(a){
-  cur={type:'a',a};
-  $('#akind').innerHTML=(a.kind==='med'?PILL+'È ora della medicina':BELL+'Promemoria delle '+esc(a.t));
+  endIntro();
+  const lateMin=(Date.now()-at(a.t))/60000,miss=+cfg.miss||30;
+  cur={type:'a',a,second:lateMin>=miss,day:dkey(),due:+at(a.t)};
+  $('#akind').innerHTML=(a.kind==='med'?PILL+'È ora della medicina':BELL+'Promemoria delle '+esc(a.t))+(cur.second?' · secondo avviso':'');
   $('#atitle').textContent=a.title;$('#anote').textContent=a.note||'';
-  $('#alert').classList.remove('hide');
-  startRing(`${a.kind==='med'?'È ora della medicina. ':''}${a.title}. ${a.note||''}`,6000);
+  endHint();syncSplit();drawFace(who(),$('#aav'));bellFaces();$('#aavw').classList.toggle('hide',!(cfg&&cfg.sender));$('#alert').classList.remove('hide');
+  startRing((cur.second?'Secondo avviso. ':'')+alertText(a),6000,cur.second?RING2:Math.min(RING1,Math.max(60000,(miss-lateMin)*60000)));
 }
-function closeOv(){stopRing();$('#alert').classList.add('hide');$('#msg').classList.add('hide');cur=null;renderPanel();setTimeout(check,400)}
+function secondAlert(){
+  const a=cur.a;cur.second=true;bellFaces();
+  $('#akind').innerHTML=(a.kind==='med'?PILL+'È ora della medicina':BELL+'Promemoria delle '+esc(a.t))+' · secondo avviso';
+  startRing('Secondo avviso. '+alertText(a),6000,RING2);
+}
+/* Ultimi messaggi: quelli letti negli ultimi 2 giorni, salvati solo su questo iPad */
+const HIST_DAYS=2;
+function hist(){const lim=Date.now()/1000-HIST_DAYS*86400;return LS.get('hist',[]).filter(h=>h.time>=lim)}
+function dayLabel(t){const d=new Date(t*1000),k=dkey(d),y=new Date();y.setDate(y.getDate()-1);
+  return (k===dkey()?'oggi':k===dkey(y)?'ieri':d.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))+' alle '+hm(d)}
+let histTimer;
+function openHist(){
+  if(cur)return;cur={type:'h'};const h=hist().sort((a,b)=>b.time-a.time);
+  $('#hlist').innerHTML=h.length?h.map((m,i)=>`<li><span class="w">${esc(m.from)} · ${esc(dayLabel(m.time))}</span><span class="x">${esc(m.message)}</span><button data-h="${i}">Ascoltalo</button></li>`).join(''):'<li class="none">Nessun messaggio negli ultimi due giorni.</li>';
+  $('#hlist').onclick=e=>{const b=e.target.closest('[data-h]');if(b)say(`Messaggio di ${h[+b.dataset.h].from}. ${h[+b.dataset.h].message}`)};
+  $('#hist').classList.remove('hide');$('#hlist').scrollTop=0;
+  clearTimeout(histTimer);histTimer=setTimeout(()=>closeHist(true),180000);
+}
+function closeHist(again){clearTimeout(histTimer);try{speechSynthesis.cancel()}catch(e){}$('#hist').classList.add('hide');if(cur&&cur.type==='h')cur=null;if(again)setTimeout(check,400)}
+function closeOv(){stopRing();stopMsgRing();endHint();$('#alert').classList.add('hide');$('#alert').classList.remove('split');$('#msg').classList.add('hide');cur=null;renderPanel();setTimeout(check,400)}
 function showMsg(m){
+  endIntro();
   cur={type:'m',m};
-  const t=new Date(m.time*1000);
-  $('#mfrom').textContent=`Messaggio da ${fromOf(m)}`;$('#mtime').textContent=`Arrivato alle ${hm(t)}`;
+  $('#mfrom').textContent=`Messaggio da ${fromOf(m)}`;$('#mtime').textContent=`Inviato ${dayLabel(m.time)}`;
   $('#mtextv').textContent=m.message;$('#mtextv').classList.add('hide');
-  $('#mchoose').classList.remove('hide');$('#mafter').classList.add('hide');
+  $('#mchoose').classList.remove('hide');$('#mafter').classList.add('hide');$('#msg').classList.remove('open');drawFace(fromOf(m));pose($('#mav'),'');
   $('#msg').classList.remove('hide');
-  startRing(`Hai un messaggio da ${fromOf(m)}`,m.priority>=5?8000:20000);
+  maybeMsgCycle();
 }
 function onPanelMsg(m){
   if((m.tags||[]).includes('config')){
@@ -354,9 +678,8 @@ function onPanelMsg(m){
     try{const c=JSON.parse(m.message);if(c&&Array.isArray(c.items)){cfg=c;LS.set('cfg',c);renderPanel();toast('Programma aggiornato');pub(tf(),'Il pannello ha ricevuto il nuovo programma',{priority:2,tags:['calendar']})}}catch(e){}
     return;
   }
-  if(Date.now()/1000-m.time>6*3600)return;
-  if(msgQ.some(x=>x.id===m.id))return;
-  msgQ.push({id:m.id,time:m.time,message:m.message,title:m.title||'',priority:m.priority||3});LS.set('msgq',msgQ);check();
+  if(msgQ.some(x=>x.id===m.id)||LS.get('hist',[]).some(h=>h.id===m.id))return;
+  msgQ.push({id:m.id,time:m.time,message:m.message,title:m.title||'',priority:m.priority||3});saveQ();check();
 }
 let lastBtn=0;
 function panelBtn(text,o,ok){if(Date.now()-lastBtn<30000){toast('Già inviato, aspetta un momento');return}lastBtn=Date.now();pub(tf(),text,o).then(r=>toast(r?ok:'Nessuna connessione: riprovo appena torna'))}
@@ -376,22 +699,27 @@ async function stopBeat(){try{await fetch(`${NTFY}/${encodeURIComponent(tf())}/$
 function startPanel(){
   showOnly('#panel');
   cfg=LS.get('cfg',null);st=LS.get('st',{});msgQ=LS.get('msgq',[]);day();saveSt();
-  tick();renderPanel();
+  initFaces();tick();renderPanel();
   if(!unlocked)$('#sbar').classList.remove('hide');
-  document.addEventListener('pointerdown',()=>{if(!unlocked)unlock()},{capture:true});
+  document.addEventListener('click',e=>{if(!unlocked)unlock();
+    /* buongiorno: una volta al giorno, primo tocco tra le 6 e le 11, se non c'e' altro da mostrare */
+    const h=new Date().getHours();if(h<6||h>10||cur||msgQ.length||LS.get('hello','')===dkey()||e.target.closest('button,#tb,#pset'))return;
+    setTimeout(()=>{check();if(!cur&&intro(who(),true))LS.set('hello',dkey())},350)},{capture:true});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){wake();tick();renderPanel();check();beat()}});
-  $('#adone').onclick=()=>{if(!cur||cur.type!=='a')return;const a=cur.a,d=day(),n=hm(new Date());d.done[a.id]=n;saveSt();
-    pub(tf(),`${a.title} (${a.t}) fatta alle ${n}${d.missed[a.id]?', in ritardo':''}`,{title:'Confermato',priority:3,tags:['white_check_mark']});closeOv()};
-  $('#asnz').onclick=()=>{if(!cur||cur.type!=='a')return;day().snooze[cur.a.id]=Date.now()+600000;saveSt();closeOv()};
-  const openMsg=listen=>{if(!cur||cur.type!=='m')return;stopRing();cur.heard=cur.heard||listen;
+  $('#adone').onclick=()=>{if(!cur||cur.type!=='a')return;const a=cur.a,d=day(),n=hm(new Date()),old=cur.day!==dkey();if(!old){d.done[a.id]=n;saveSt()}
+    pub(tf(),`${a.title} (${old?'ieri, ':''}${a.t}) fatta alle ${n}${!old&&d.missed[a.id]?', in ritardo':''}`,{title:'Confermato',priority:3,tags:['white_check_mark']});closeOv()};
+  const openMsg=listen=>{if(!cur||cur.type!=='m')return;stopMsgRing();stopRing();$('#msg').classList.add('open');cur.opened=true;cur.m.cycle='done';cur.m.cday=dkey();saveQ();cur.heard=cur.heard||listen;
     $('#mtextv').classList.remove('hide');$('#mchoose').classList.add('hide');$('#mafter').classList.remove('hide');
-    if(listen)setTimeout(()=>say(cur.m.message),150)};
+    if(listen)setTimeout(()=>{if(cur&&cur.type==='m')say(cur.m.message,true)},150)};
   $('#mshow').onclick=()=>openMsg(false);
+  $('#apend').onclick=showHint;$('#intro').onclick=endIntro;
   $('#mlisten').onclick=()=>openMsg(true);
-  $('#magain').onclick=()=>{if(!cur||cur.type!=='m')return;cur.heard=true;say(cur.m.message)};
+  $('#magain').onclick=()=>{if(!cur||cur.type!=='m')return;cur.heard=true;say(cur.m.message,true)};
+  $('#hclose').onclick=()=>closeHist(true);
+  $('#fam').onclick=e=>{const b=e.target.closest('.fam');if(b)showPerson(b.dataset.n)};
   $('#mread').onclick=()=>{if(!cur||cur.type!=='m')return;const m=cur.m;msgQ=msgQ.filter(x=>x.id!==m.id);LS.set('msgq',msgQ);
+    {const lim=Date.now()/1000-HIST_DAYS*86400;const hs=LS.get('hist',[]).filter(h=>h.time>=lim&&h.id!==m.id);hs.push({id:m.id,time:m.time,from:fromOf(m),message:m.message});LS.set('hist',hs.slice(-30))}
     pub(tf(),`${cur.heard?'Ha ascoltato':'Ha letto'} il messaggio di ${fromOf(m)}: "${m.message.slice(0,80)}${m.message.length>80?'…':''}"`,{priority:2,tags:['envelope']});closeOv()};
-  $('#okb').onclick=()=>panelBtn('La mamma dice che sta bene',{priority:3,tags:['heart']},`Inviato a ${who()}`);
   $('#callb').onclick=()=>panelBtn('La mamma chiede di essere chiamata',{title:'Richiesta di chiamata',priority:5,tags:['telephone_receiver']},`Richiesta inviata a ${who()}`);
   let lp;const g=$('#gear');
   g.addEventListener('pointerdown',()=>{lp=setTimeout(()=>{$('#pcode').textContent='Codice famiglia: '+code;$('#pset').classList.remove('hide')},1500)});
@@ -399,7 +727,7 @@ function startPanel(){
   $('#ptest').onclick=()=>{unlock();beep();setTimeout(()=>say('Prova del suono'),1300)};
   $('#pclose').onclick=()=>$('#pset').classList.add('hide');
   $('#pexit').onclick=async()=>{await stopBeat();LS.set('role',null);location.reload()};
-  sub(tp(),'12h',onPanelMsg,on=>{$('#net').classList.toggle('on',on);$('#nett').textContent=on?'Collegato':'Non collegato';if(on)flush()});
+  sub(tp(),'12h',onPanelMsg,on=>{$('#net').classList.toggle('on',on);$('#nett').textContent=on?'Collegato':on===null?'Collegamento…':'Non collegato';if(on)flush()});
   setInterval(tick,1000);setInterval(()=>{renderPanel();check()},15000);beat();setInterval(beat,BEAT_EVERY);
   const echo=()=>{if(cfg)send({topic:tp(),message:JSON.stringify(cfg),title:'CONFIG',tags:['config','echo'],priority:1})};setTimeout(echo,20000);setInterval(echo,6*3600000);window.addEventListener('online',beat);setInterval(flush,60000);setInterval(wake,60000);
   setTimeout(check,1500);
@@ -409,8 +737,9 @@ function startPanel(){
 /* ---------- admin ---------- */
 let draft,log;
 function saveDraft(){LS.set('draft',draft);LS.set('dirty',true)}
-const norm=c=>JSON.stringify({sender:(c.sender||'').trim(),miss:+c.miss||30,items:(c.items||[]).map(a=>({id:a.id,t:a.t,title:(a.title||'').trim(),note:(a.note||'').trim(),kind:a.kind,days:(a.days||[]).map(x=>x?1:0),from:a.from||'',to:a.to||''}))});
-function cfgOf(d){return {v:1,sender:(d.sender||'').trim(),miss:d.miss,items:d.items.map(a=>({id:a.id,t:a.t,title:a.title.trim(),note:(a.note||'').trim(),kind:a.kind,days:a.days.map(x=>x?1:0),...(a.from?{from:a.from}:{}),...(a.to?{to:a.to}:{})}))}}
+const famList=v=>(Array.isArray(v)?v:String(v||'').split(',')).map(x=>String(x).trim()).filter(Boolean);
+const norm=c=>JSON.stringify({sender:(c.sender||'').trim(),family:famList(c.family),miss:+c.miss||30,items:(c.items||[]).map(a=>({id:a.id,t:a.t,title:(a.title||'').trim(),note:(a.note||'').trim(),kind:a.kind,days:(a.days||[]).map(x=>x?1:0),from:a.from||'',to:a.to||''}))});
+function cfgOf(d){return {v:1,sender:(d.sender||'').trim(),family:famList(d.family),miss:d.miss,items:d.items.map(a=>({id:a.id,t:a.t,title:a.title.trim(),note:(a.note||'').trim(),kind:a.kind,days:a.days.map(x=>x?1:0),...(a.from?{from:a.from}:{}),...(a.to?{to:a.to}:{})}))}}
 function renderRows(){
   $('#rows').innerHTML=draft.items.map((a,i)=>`<div class="it" data-i="${i}">
     <input type="time" step="60" value="${esc(a.t)}" data-f="t" aria-label="Ora">
@@ -430,7 +759,7 @@ function startAdmin(){
   if(LS.get('draft',null))LS.set('draft_seen',true);
   draft=LS.get('draft',null);if(!draft){draft=JSON.parse(JSON.stringify(SAMPLE));draft.items.forEach(a=>a.id=uid())}else $('#sampleNote').classList.add('hide');
   log=LS.get('log',[]);
-  const fields=()=>{$('#sender').value=draft.sender||'';$('#miss').value=draft.miss||30};fields();$('#ftopic').textContent=tf();
+  const fields=()=>{$('#sender').value=draft.sender||'';$('#family').value=famList(draft.family).join(', ');$('#miss').value=draft.miss||30};fields();$('#ftopic').textContent=tf();
   renderRows();renderLog();
   const rows=$('#rows');
   rows.addEventListener('input',e=>{const f=e.target.dataset.f,box=e.target.closest('.it');if(!f||!box)return;draft.items[+box.dataset.i][f]=e.target.value;saveDraft()});
@@ -439,6 +768,7 @@ function startAdmin(){
     else if(e.target.hasAttribute('data-del')){draft.items.splice(+box.dataset.i,1);saveDraft();renderRows()}});
   $('#add').onclick=()=>{draft.items.push({id:uid(),t:'09:00',title:'',note:'',kind:'med',days:ALL.slice()});saveDraft();renderRows();rows.lastElementChild.querySelector('[data-f=title]').focus()};
   $('#sender').oninput=e=>{draft.sender=e.target.value.trim();saveDraft()};
+  $('#family').oninput=e=>{draft.family=e.target.value;saveDraft()};
   $('#miss').oninput=e=>{draft.miss=Math.max(5,+e.target.value||30);saveDraft()};
   $('#push').onclick=async()=>{
     const bad=draft.items.find(a=>!a.title.trim()||!/^\d\d:\d\d$/.test(a.t));if(bad){toast('Ogni attività deve avere ora e nome');return}
@@ -455,7 +785,7 @@ function startAdmin(){
   $('#copyt').onclick=async()=>{try{await navigator.clipboard.writeText(tf());toast('Copiato')}catch(e){toast('Copia non riuscita: tieni premuto sul testo')}};
   $('#reset').onclick=()=>{LS.set('role',null);location.reload()};
     let pending=null,boot=Date.now();
-  const load=(c,t)=>{draft={sender:c.sender||'',miss:c.miss||30,items:c.items.map(a=>({id:a.id||uid(),t:a.t,title:a.title,note:a.note||'',kind:a.kind,days:(a.days||ALL).slice(),from:a.from||'',to:a.to||''}))};
+  const load=(c,t)=>{draft={sender:c.sender||'',family:famList(c.family).join(', '),miss:c.miss||30,items:c.items.map(a=>({id:a.id||uid(),t:a.t,title:a.title,note:a.note||'',kind:a.kind,days:(a.days||ALL).slice(),from:a.from||'',to:a.to||''}))};
     LS.set('draft',draft);LS.set('dirty',false);LS.set('cfgT',t);$('#sampleNote').classList.add('hide');$('#remote').classList.add('hide');fields();renderRows()};
   $('#remoteUse').onclick=()=>{if(pending)load(pending.c,pending.t);pending=null;toast('Programma aggiornato')};
   $('#remoteKeep').onclick=()=>{if(pending)LS.set('cfgT',pending.t);pending=null;$('#remote').classList.add('hide')};
@@ -473,7 +803,7 @@ function startAdmin(){
     addLog({id:m.id,time:m.time,msg:m.message,title:'Messaggio di '+fromOf(m),p:2});
   },()=>{});
   sub(tf(),'12h',m=>addLog({id:m.id,time:m.time,msg:m.message,title:m.title||'',p:m.priority||3}),
-    on=>{$('#lstate').textContent=on?'Collegato: qui vedi conferme e avvisi in tempo reale.':'Non collegato, riprovo…';if(on)flush()});
+    on=>{$('#lstate').textContent=on?'Collegato: qui vedi conferme e avvisi in tempo reale.':on===null?'Collegamento in corso…':'Non collegato, riprovo da solo…';if(on)flush()});
   setInterval(flush,60000);
 }
 
