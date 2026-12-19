@@ -107,7 +107,7 @@ label{display:grid;gap:6px;font-weight:700}
 </style>
 <section id="panel" class="hide">
   <div id="clk"><div id="clock">--:--</div><div id="date"></div>
-    <div id="sys"><div id="netw"><span id="net"><i></i><span id="nett">Collegamento…</span></span><span id="ver">MinaOS 26.12</span></div>
+    <div id="sys"><div id="netw"><span id="net"><i></i><span id="nett">Collegamento…</span></span><span id="ver">MinaOS 26.12b</span></div>
       <button id="gear" aria-label="Impostazioni (tieni premuto)"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     </div>
   </div>
@@ -309,6 +309,7 @@ label{display:grid;gap:6px;font-weight:700}
 </style>
 <section id="admin" class="hide">
   <h1>Gestione pannello</h1>
+  <p class="small" style="opacity:.4;margin-top:-6px">MinaOS 26.12b</p>
 
   <div class="card">
     <h2>Nuovo messaggio per il pannello</h2>
@@ -388,6 +389,14 @@ async function send(body){
     if(body.tags)q.set('tags',[].concat(body.tags).join(','));if(body.delay)q.set('delay',body.delay);
     const path=encodeURIComponent(body.topic)+(body.sequence_id?'/'+encodeURIComponent(body.sequence_id):'');
     const r=await fetch(NTFY+'/'+path+'?'+q,{method:'POST',body:String(body.message)});if(r.ok)return true;lastErr=r.status}catch(e){}
+  /* terza strada: lo stesso indirizzo che funziona scritto in Safari (/argomento/publish?message=...).
+     Non per il controllo "pannello spento", che deve sostituire quello precedente */
+  if(body.sequence_id)return false;
+  const q=new URLSearchParams({message:String(body.message)});if(body.title)q.set('title',body.title);if(body.priority)q.set('priority',body.priority);
+  if(body.tags)q.set('tags',[].concat(body.tags).join(','));if(body.delay)q.set('delay',body.delay);
+  const u=NTFY+'/'+encodeURIComponent(body.topic)+'/publish?'+q;
+  try{const r=await fetch(u,{cache:'no-store'});if(r.ok)return true;lastErr=r.status;return false}catch(e){}
+  try{await fetch(u,{mode:'no-cors',cache:'no-store'});return true}catch(e){}
   return false}
 const failMsg=w=>lastErr?'Non inviato (errore '+lastErr+'): '+w:'Nessuna connessione: '+w;
 async function pub(topic,message,o={}){
