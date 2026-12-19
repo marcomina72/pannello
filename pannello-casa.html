@@ -98,6 +98,8 @@ label{display:grid;gap:6px;font-weight:700}
 #net i{width:12px;height:12px;border-radius:50%;background:var(--pink)}
 #net.on i{background:#3ddc84;box-shadow:0 0 6px #3ddc84}
 #nett{opacity:.3}
+#netw{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+#ver{font-size:17px;color:var(--mut);opacity:.3;padding-left:20px;white-space:nowrap}
 #gear{min-height:52px;width:52px;padding:0;background:none;color:var(--mut);opacity:.6}
 #sbar{position:fixed;inset:0;z-index:5;background:var(--bg);color:var(--yel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;font-weight:700;font-size:clamp(54px,9vw,104px);line-height:1.08;padding:32px;cursor:pointer}
 #sbar small{font-size:clamp(28px,3.8vw,44px);font-weight:400;color:#fff}
@@ -105,7 +107,7 @@ label{display:grid;gap:6px;font-weight:700}
 </style>
 <section id="panel" class="hide">
   <div id="clk"><div id="clock">--:--</div><div id="date"></div>
-    <div id="sys"><span id="net"><i></i><span id="nett">Collegamento…</span></span>
+    <div id="sys"><div id="netw"><span id="net"><i></i><span id="nett">Collegamento…</span></span><span id="ver">MinaOS 26.12</span></div>
       <button id="gear" aria-label="Impostazioni (tieni premuto)"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     </div>
   </div>
@@ -376,7 +378,18 @@ let tt;
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.remove('hide');clearTimeout(tt);tt=setTimeout(()=>e.classList.add('hide'),3500)}
 
 /* ---------- ntfy ---------- */
-async function send(body){try{const r=await fetch(NTFY+'/',{method:'POST',body:JSON.stringify(body)});return r.ok}catch(e){return false}}
+/* invio: prima come JSON; se ntfy lo rifiuta, riprova con l'indirizzo dell'argomento (la strada piu' semplice).
+   lastErr: numero dell'errore di ntfy (0 = nessuna connessione), mostrato nel messaggio */
+let lastErr=0;
+async function send(body){
+  try{const r=await fetch(NTFY+'/',{method:'POST',body:JSON.stringify(body)});if(r.ok)return true;lastErr=r.status}catch(e){lastErr=0}
+  if(String(body.message).length>3900)return false;
+  try{const q=new URLSearchParams();if(body.title)q.set('title',body.title);if(body.priority)q.set('priority',body.priority);
+    if(body.tags)q.set('tags',[].concat(body.tags).join(','));if(body.delay)q.set('delay',body.delay);
+    const path=encodeURIComponent(body.topic)+(body.sequence_id?'/'+encodeURIComponent(body.sequence_id):'');
+    const r=await fetch(NTFY+'/'+path+'?'+q,{method:'POST',body:String(body.message)});if(r.ok)return true;lastErr=r.status}catch(e){}
+  return false}
+const failMsg=w=>lastErr?'Non inviato (errore '+lastErr+'): '+w:'Nessuna connessione: '+w;
 async function pub(topic,message,o={}){
   const body={topic,message,priority:o.priority||3};
   if(o.title)body.title=o.title;if(o.tags)body.tags=o.tags;
@@ -422,7 +435,7 @@ function beep(){
   [[0,880],[.38,880],[.76,1175]].forEach(([o,f])=>{const os=ac.createOscillator(),g=ac.createGain();os.type='triangle';os.frequency.value=f;g.gain.setValueAtTime(.0001,t0+o);g.gain.exponentialRampToValueAtTime(.9,t0+o+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+o+.32);os.connect(g).connect(ac.destination);os.start(t0+o);os.stop(t0+o+.34)})}catch(e){}
 }
 let utt=null;
-function say(t,face){talk(false);try{speechSynthesis.cancel();const u=utt=new SpeechSynthesisUtterance(t);if(face){const end=()=>{if(utt===u)talk(false,true)};u.onstart=()=>{if(utt===u)talk(true,false,t.length*130+5000)};u.onend=end;u.onerror=end}u.lang='it-IT';u.rate=.9;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('it'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function say(t,face){talk(false);try{speechSynthesis.cancel();const u=utt=new SpeechSynthesisUtterance(t);if(face){const end=()=>{if(utt===u)talk(false,true)};u.onstart=()=>{if(utt===u)talk(true,false,t.length*130+5000)};u.onend=end;u.onerror=end}u.lang='it-IT';u.rate=.9;/* nessuna voce forzata: l'iPad usa quella scelta in Impostazioni > Accessibilita' > Contenuto letto */speechSynthesis.speak(u)}catch(e){}}
 let ring=null;
 let ringEnd=null;
 let annT=null;
@@ -682,7 +695,7 @@ function onPanelMsg(m){
   msgQ.push({id:m.id,time:m.time,message:m.message,title:m.title||'',priority:m.priority||3});saveQ();check();
 }
 let lastBtn=0;
-function panelBtn(text,o,ok){if(Date.now()-lastBtn<30000){toast('Già inviato, aspetta un momento');return}lastBtn=Date.now();pub(tf(),text,o).then(r=>toast(r?ok:'Nessuna connessione: riprovo appena torna'))}
+function panelBtn(text,o,ok){if(Date.now()-lastBtn<30000){toast('Già inviato, aspetta un momento');return}lastBtn=Date.now();pub(tf(),text,o).then(r=>toast(r?ok:failMsg('riprovo appena posso')))}
 /* Avviso "pannello spento": ogni 10 minuti il pannello rinvia a ntfy un avviso programmato tra 30 minuti
    con lo stesso sequence_id, che sostituisce quello precedente ancora in attesa. Se il pannello si ferma
    (tasto Home, schermo bloccato, niente internet), l'ultimo avviso parte davvero. 10 minuti = circa 150
@@ -777,11 +790,11 @@ function startAdmin(){
     const s=JSON.stringify(c);if(new Blob([s]).size>3800){toast('Programma troppo lungo: accorcia le note');return}
     const ok=await pub(tp(),s,{title:'CONFIG',tags:['config'],priority:1});$('#sampleNote').classList.add('hide');
     if(ok){LS.set('dirty',false);LS.set('cfgT',Date.now());$('#remote').classList.add('hide')}
-    toast(ok?'Programma inviato':'Nessuna connessione: lo invio appena torna');
+    toast(ok?'Programma inviato':failMsg('lo invio appena posso'));
   };
   $('#me').value=LS.get('me','');
   $('#me').oninput=e=>LS.set('me',e.target.value.trim());
-  $('#msend').onclick=async()=>{const t=$('#mtext').value.trim();if(!t)return;const me=LS.get('me','');if(!me){toast('Scrivi prima il tuo nome, qui sopra');$('#me').focus();return}const ok=await pub(tp(),t,{title:me,priority:4});if(ok)$('#mtext').value='';toast(ok?'Messaggio inviato':'Nessuna connessione: lo invio appena torna')};
+  $('#msend').onclick=async()=>{const t=$('#mtext').value.trim();if(!t)return;const me=LS.get('me','');if(!me){toast('Scrivi prima il tuo nome, qui sopra');$('#me').focus();return}const ok=await pub(tp(),t,{title:me,priority:4});if(ok)$('#mtext').value='';toast(ok?'Messaggio inviato':failMsg('lo invio appena posso'))};
   $('#copyt').onclick=async()=>{try{await navigator.clipboard.writeText(tf());toast('Copiato')}catch(e){toast('Copia non riuscita: tieni premuto sul testo')}};
   $('#reset').onclick=()=>{LS.set('role',null);location.reload()};
     let pending=null,boot=Date.now();
