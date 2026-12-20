@@ -107,7 +107,7 @@ label{display:grid;gap:6px;font-weight:700}
 </style>
 <section id="panel" class="hide">
   <div id="clk"><div id="clock">--:--</div><div id="date"></div>
-    <div id="sys"><div id="netw"><span id="net"><i></i><span id="nett">Collegamento…</span></span><span id="ver">MinaOS 26.12c</span></div>
+    <div id="sys"><div id="netw"><span id="net"><i></i><span id="nett">Collegamento…</span></span><span id="ver">MinaOS 26.12d</span></div>
       <button id="gear" aria-label="Impostazioni (tieni premuto)"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     </div>
   </div>
@@ -309,7 +309,7 @@ label{display:grid;gap:6px;font-weight:700}
 </style>
 <section id="admin" class="hide">
   <h1>Gestione pannello</h1>
-  <p class="small" style="opacity:.4;margin-top:-6px">MinaOS 26.12c</p>
+  <p class="small" style="opacity:.4;margin-top:-6px">MinaOS 26.12d</p>
 
   <div class="card">
     <h2>Nuovo messaggio per il pannello</h2>
@@ -705,6 +705,8 @@ function onPanelMsg(m){
     return;
   }
   if(msgQ.some(x=>x.id===m.id)||LS.get('hist',[]).some(h=>h.id===m.id))return;
+  /* copia identica (stesso mittente e stesso testo) di un messaggio ancora da leggere: non la ripete */
+  if(msgQ.some(x=>x.message===m.message&&(x.title||'')===(m.title||'')))return;
   msgQ.push({id:m.id,time:m.time,message:m.message,title:m.title||'',priority:m.priority||3});saveQ();check();
 }
 let lastBtn=0;
@@ -743,7 +745,7 @@ function startPanel(){
   $('#magain').onclick=()=>{if(!cur||cur.type!=='m')return;cur.heard=true;say(cur.m.message,true)};
   $('#hclose').onclick=()=>closeHist(true);
   $('#fam').onclick=e=>{const b=e.target.closest('.fam');if(b)showPerson(b.dataset.n)};
-  $('#mread').onclick=()=>{if(!cur||cur.type!=='m')return;const m=cur.m;msgQ=msgQ.filter(x=>x.id!==m.id);LS.set('msgq',msgQ);
+  $('#mread').onclick=()=>{if(!cur||cur.type!=='m')return;const m=cur.m;msgQ=msgQ.filter(x=>x.id!==m.id&&!(x.message===m.message&&(x.title||'')===(m.title||'')));LS.set('msgq',msgQ);
     {const lim=Date.now()/1000-HIST_DAYS*86400;const hs=LS.get('hist',[]).filter(h=>h.time>=lim&&h.id!==m.id);hs.push({id:m.id,time:m.time,from:fromOf(m),message:m.message});LS.set('hist',hs.slice(-30))}
     pub(tf(),`${cur.heard?'Ha ascoltato':'Ha letto'} il messaggio di ${fromOf(m)}: "${m.message.slice(0,80)}${m.message.length>80?'…':''}"`,{priority:2,tags:['envelope']});closeOv()};
   $('#callb').onclick=()=>panelBtn('La mamma chiede di essere chiamata',{title:'Richiesta di chiamata',priority:5,tags:['telephone_receiver']},`Richiesta inviata a ${who()}`);
