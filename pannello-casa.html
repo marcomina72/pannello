@@ -107,7 +107,7 @@ label{display:grid;gap:6px;font-weight:700}
 </style>
 <section id="panel" class="hide">
   <div id="clk"><div id="clock">--:--</div><div id="date"></div>
-    <div id="sys"><div id="netw"><span id="net"><i></i><span id="nett">Collegamento…</span></span><span id="ver">MinaOS 26.12b</span></div>
+    <div id="sys"><div id="netw"><span id="net"><i></i><span id="nett">Collegamento…</span></span><span id="ver">MinaOS 26.12c</span></div>
       <button id="gear" aria-label="Impostazioni (tieni premuto)"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     </div>
   </div>
@@ -309,7 +309,7 @@ label{display:grid;gap:6px;font-weight:700}
 </style>
 <section id="admin" class="hide">
   <h1>Gestione pannello</h1>
-  <p class="small" style="opacity:.4;margin-top:-6px">MinaOS 26.12b</p>
+  <p class="small" style="opacity:.4;margin-top:-6px">MinaOS 26.12c</p>
 
   <div class="card">
     <h2>Nuovo messaggio per il pannello</h2>
@@ -342,6 +342,7 @@ label{display:grid;gap:6px;font-weight:700}
     <label>Familiari con il pulsante-avatar sulla Lavagna <input id="family" placeholder="es. Marco, Laura"></label>
     <p class="small">Nomi separati da una virgola, scritti come ognuno li mette in "Il tuo nome".</p>
     <label>Avvisami se non conferma entro (minuti) <input id="miss" type="number" min="5" max="180" step="5" inputmode="numeric"></label>
+    <div><b>Server da usare nell'app ntfy</b><div class="mono">https://homeserver.tail132d8a.ts.net</div></div>
     <div><b>Argomento da seguire nell'app ntfy</b><div class="mono" id="ftopic"></div></div>
     <div class="row"><button id="copyt">Copia argomento</button><button id="reset">Cambia codice o ruolo</button></div>
   </div>
@@ -351,7 +352,10 @@ label{display:grid;gap:6px;font-weight:700}
 
 <script>
 {
-const NTFY='https://ntfy.sh';
+/* server ntfy di casa (OMV + Tailscale Funnel). Dal 16/12/2026 ntfy.sh non accetta piu' invii dalle pagine web */
+const NTFY='https://homeserver.tail132d8a.ts.net';
+/* cambio di server: i segnaposto dell'ultimo messaggio del vecchio server non valgono sul nuovo */
+try{if(localStorage.getItem('pc_srv')!==NTFY){Object.keys(localStorage).filter(k=>k.startsWith('pc_last_')).forEach(k=>localStorage.removeItem(k));localStorage.setItem('pc_srv',NTFY)}}catch(e){}
 const FDB='pc_volti';
 const $=s=>document.querySelector(s);
 const LS={get(k,d){try{const v=localStorage.getItem('pc_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pc_'+k,JSON.stringify(v))}catch(e){}}};
