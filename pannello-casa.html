@@ -113,7 +113,7 @@ label{display:grid;gap:6px;font-weight:700}
 </style>
 <section id="panel" class="hide">
   <div id="clk"><div id="clock">--:--</div><div id="date"></div>
-    <div id="sys"><div id="netw"><span id="net"><i></i><span id="nett">Collegamento…</span></span><span id="ver">MinaOS 26.12i</span></div>
+    <div id="sys"><div id="netw"><span id="net"><i></i><span id="nett">Collegamento…</span></span><span id="ver">MinaOS 26.12k</span></div>
       <button id="gear" aria-label="Impostazioni (tieni premuto)"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     </div>
   </div>
@@ -323,7 +323,7 @@ label{display:grid;gap:6px;font-weight:700}
 
 <section id="admin" class="hide">
   <h1>Gestione pannello</h1>
-  <p class="small" style="opacity:.4;margin-top:-6px">MinaOS 26.12i</p>
+  <p class="small" style="opacity:.4;margin-top:-6px">MinaOS 26.12k</p>
 
   <div class="card">
     <h2>Nuovo messaggio per il pannello</h2>
@@ -335,10 +335,13 @@ label{display:grid;gap:6px;font-weight:700}
   <div class="card">
     <h2>Manda una foto alla Lavagna</h2>
     <p class="small">Compare nella cornice della Lavagna (dalle 9 alle 22). La Lavagna tiene le ultime 30 foto.</p>
-    <label class="fpick">Scegli la foto<input type="file" id="afile" accept="image/*" hidden></label>
+    <label class="fpick">Scegli le foto (anche più di una)<input type="file" id="afile" accept="image/*" multiple hidden></label>
     <p class="small" id="afname"></p>
     <input id="afdesc" maxlength="60" placeholder="Descrizione (facoltativa), es. Al mare, agosto">
     <div class="row"><button id="afsend" class="pri">Invia foto</button></div>
+    <h3 class="fh">Foto mandate da questo telefono</h3>
+    <div id="aflist" class="flist"></div>
+    <div class="row"><button id="afall">Togli tutte le foto dalla Lavagna</button></div>
   </div>
 
   <div class="card">
@@ -372,7 +375,7 @@ label{display:grid;gap:6px;font-weight:700}
 
 <section id="solo" class="hide">
   <h1>Messaggi alla Lavagna</h1>
-  <p class="small" style="opacity:.4;margin-top:-6px">MinaOS 26.12i</p>
+  <p class="small" style="opacity:.4;margin-top:-6px">MinaOS 26.12k</p>
   <div class="card">
     <label>Il tuo nome <input id="sme" placeholder="es. Laura" autocomplete="off"></label>
     <p class="small">Sulla Lavagna comparirà "Messaggio da" seguito da questo nome.</p>
@@ -382,10 +385,12 @@ label{display:grid;gap:6px;font-weight:700}
   <div class="card">
     <h2>Manda una foto alla Lavagna</h2>
     <p class="small">Compare nella cornice della Lavagna (dalle 9 alle 22). La Lavagna tiene le ultime 30 foto.</p>
-    <label class="fpick">Scegli la foto<input type="file" id="sfile" accept="image/*" hidden></label>
+    <label class="fpick">Scegli le foto (anche più di una)<input type="file" id="sfile" accept="image/*" multiple hidden></label>
     <p class="small" id="sfname"></p>
     <input id="sfdesc" maxlength="60" placeholder="Descrizione (facoltativa), es. Al mare, agosto">
     <div class="row"><button id="sfsend" class="pri">Invia foto</button></div>
+    <h3 class="fh">Foto mandate da questo telefono</h3>
+    <div id="sflist" class="flist"></div>
   </div>
   <div class="card">
     <h2>I tuoi messaggi</h2>
@@ -411,7 +416,7 @@ label{display:grid;gap:6px;font-weight:700}
 #frame{position:fixed;inset:0;z-index:4;background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;padding:24px;box-sizing:border-box}
 #fphoto{position:relative;border-radius:22px;overflow:hidden;background:#000}
 #fbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3}
-#fimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .8s}
+#fimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;transition:opacity .8s}
 #fcap{position:absolute;left:18px;bottom:16px;max-width:calc(100% - 36px);background:rgba(0,0,0,.5);color:#fff;padding:8px 16px;border-radius:12px;font-size:24px;font-weight:700}
 #fside{display:flex;flex-direction:column;gap:16px;min-width:0}
 #fclock{white-space:nowrap;font-size:clamp(80px,10vw,104px);font-weight:800;line-height:.95;letter-spacing:-2px;color:var(--ink)}
@@ -424,6 +429,11 @@ label{display:grid;gap:6px;font-weight:700}
 #night{position:fixed;inset:0;z-index:4;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 #nclock{font-size:clamp(150px,25vw,300px);font-weight:800;letter-spacing:-4px;line-height:1;color:#6e7c8b}
 #ndate{font-size:46px;color:#4c5866}
+.flist{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.flist .ft{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:1;background:#000}
+.flist .ft img{width:100%;height:100%;object-fit:cover;display:block}
+.flist .ft button{position:absolute;right:4px;bottom:4px;font:inherit;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;border:0;background:rgba(0,0,0,.65);color:#fff}
+.flist .none{grid-column:1/-1}.fh{margin:8px 0 0;font-size:18px}
 .fpick{display:block;text-align:center;font-weight:700;border:2px dashed var(--mut);border-radius:14px;padding:16px;cursor:pointer}
 </style>
 <div id="toast" class="hide" role="status"></div>
@@ -521,6 +531,16 @@ function unlock(){
   try{const d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen)?.call(d)}catch(e){}
   wake();
 }
+/* suono di una foto nuova: due bolle, 2 secondi dopo lo scatto della macchina fotografica.
+   Effetti sonori da Pixabay (licenza libera, uso consentito dentro un'app), inclusi qui per non dipendere da altri file. */
+const SND_BOLLE='data:audio/mpeg;base64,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7YE+1KB5ShOFjhyjgtvNKPGjwYMGgTVZqQStHQUK/43mxoU1N48W5Le2KZDrYPMzKHD16FPhRtJMaWU9//tSxEeCCchvHM3gyEE2kyNFvQwwgzkuqv3SPr/////T3ABTGL3murWSTYcYQQASJwQA2KdcpAI7qVq+ZUF4KHylqlvMb/OEgED7XOCyAIwuIwCNcfPqCs2qNuIvo3odoR/0f/Ro09X/o+uAAPuvumuN6kiwQBC5EixmbIGSHwyrNPx4NLlX9anG6pJXZYo0EB53VYbWMjqQbhzK0m9PeEbAo+1g6lr7X0o9Hr/7/+n//+wwugQFWTkRSiF7XoMn33flYdnYUfLVIP/AcspmToj/+1LEV4IJIEEcrWVmgSYTIwWkjZI1qJxC01ckuSuiqFkUwxCBAbDptV1fez//qv//9KdXd//6+EDw0Ja280tT2TRLLlbgB1JZIBKOSQ87aliWHCoptmM8IR7EaGQogZHHkBwDtRqMPJLnY2Yfmtd31j+vybdrv/+1v/72qVVUFqGwn5lG5VLnWXoIamkhbVmsgi3SYx3X+zWzdPcNjkCkCHVuZXoRGJTSy2xMl1eaFa6p+6g8hLXoq8lctj7//RPG1gAXQ16KiYyVVXI1SFBBVv/7UsRsAAfIcSNMBG0BGIuihawMKI5VCu2iJs8XADyI+DVt9KOFYtVoLXM79LvVbY/aji7ytYj/v1yXI5Kj6tWVDFm9g2DqdwWYKbGjgbCYcSxEIKCxSTI7M4bFGCtZl2d26UKmlHCrLFliqQmdOh1861wiuLLKrOq6dT02ez6S3Jdf9V3zO5YKi0DEjwQqTDs6EwliapNGFyVxpO3pkOiUBCJqSw/rBU7g0DTA1nXLDWVyx4RP+3I1nfI/w11hojt6d/+S5471HkxBTUUzLjEw//tSxIeDCHxLFEzgYUDshGIJhLwIMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTRmTzM8FWQy+lvzIJX8MMphsxAmEDJ1W/VMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+1LEpgOJBG0ADJhKwP+EHYmGPBBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7UsSuA8MQDgAPe8AgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
+const SND_SCATTO='data:audio/mpeg;base64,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';
+const sndBuf={};
+async function playData(uri){if(!ac)return;try{if(!sndBuf[uri]){const bin=atob(uri.split(',')[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);sndBuf[uri]=await ac.decodeAudioData(u8.buffer)}
+  const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=.9;s.buffer=sndBuf[uri];s.connect(g);g.connect(ac.destination);s.start();window.__snd=(window.__snd||0)+1}catch(e){}}
+let fotoSndAt=0;
+function fotoSound(){const h=new Date().getHours();if(h<9||h>=22||cur||Date.now()-fotoSndAt<60000)return; /* solo 9-22, mai sopra un avviso; una volta per gruppo di foto */
+  fotoSndAt=Date.now();playData(SND_BOLLE);setTimeout(()=>{if(!cur)playData(SND_SCATTO)},2000)}
 function beep(){
   if(!ac)return;try{ac.resume();const t0=ac.currentTime;
   [[0,880],[.38,880],[.76,1175]].forEach(([o,f])=>{const os=ac.createOscillator(),g=ac.createGain();os.type='triangle';os.frequency.value=f;g.gain.setValueAtTime(.0001,t0+o);g.gain.exponentialRampToValueAtTime(.9,t0+o+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+o+.32);os.connect(g).connect(ac.destination);os.start(t0+o);os.stop(t0+o+.34)})}catch(e){}
@@ -983,23 +1003,46 @@ async function fotoTx(mode,fn){const db=await fotoDb();return new Promise((ok,ko
 async function fotoLoad(){try{const all=(await fotoTx('readonly',s=>s.getAll()))||[];all.sort((a,b)=>b.time-a.time);
   for(const x of all.slice(FOTO_MAX))await fotoTx('readwrite',s=>s.delete(x.id));
   FOTO.forEach(f=>URL.revokeObjectURL(f.url));FOTO=all.slice(0,FOTO_MAX).map(x=>({...x,url:URL.createObjectURL(x.blob)}))}catch(e){}}
-async function onFoto(m){if(!m.attachment||!m.attachment.url)return;
+async function onFoto(m){
+  if(m.title==='CANCELLA'){let w;try{w=JSON.parse(m.message)}catch(e){return}
+    try{const all=(await fotoTx('readonly',s=>s.getAll()))||[];const go=all.filter(f=>(w.del||[]).includes(f.id)||(w.all&&f.time<=w.all));
+      const gone=LS.get('foto_tolte',[]);for(const f of go){await fotoTx('readwrite',s=>s.delete(f.id))}
+      LS.set('foto_tolte',[...gone,...(w.del||[])].slice(-200));if(w.all)LS.set('foto_tolte_fino',Math.max(w.all,LS.get('foto_tolte_fino',0)));
+      await fotoLoad();fShown='';fIdx=0;showFoto()}catch(e){}return}
+  if(!m.attachment||!m.attachment.url)return;
+  if(LS.get('foto_tolte',[]).includes(m.id)||m.time<=LS.get('foto_tolte_fino',0))return;
   try{if(FOTO.some(f=>f.id===m.id))return;const r=await fetch(m.attachment.url);if(!r.ok)return;const blob=await r.blob();
     const desc=/^You received a file/i.test(m.message||'')?'':String(m.message||'').slice(0,60);
-    await fotoTx('readwrite',s=>s.put({id:m.id,time:m.time,from:m.title||'',desc,blob}));await fotoLoad();fIdx=0;showFoto()}catch(e){}}
+    await fotoTx('readwrite',s=>s.put({id:m.id,time:m.time,from:m.title||'',desc,blob}));await fotoLoad();fIdx=0;fShown='';showFoto();
+    if(Date.now()/1000-m.time<600)fotoSound() /* solo per le foto appena arrivate, non per quelle ripescate dopo un riavvio */}catch(e){}}
 /* invio dal telefono: rimpicciolisce (lato lungo 1600 px, JPEG) e spedisce */
 async function shrink(file){const url=URL.createObjectURL(file);try{const img=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url});
   const k=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
   c.getContext('2d').drawImage(img,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(ok,'image/jpeg',.82))}finally{URL.revokeObjectURL(url)}}
-function fotoCard(x){let file=null;
-  $('#'+x+'file').onchange=e=>{file=e.target.files[0]||null;$('#'+x+'fname').textContent=file?'Foto scelta: '+file.name:''};
-  $('#'+x+'fsend').onclick=async()=>{const me=LS.get('me','');if(!file){toast('Scegli prima una foto');return}if(!me){toast('Scrivi prima il tuo nome');return}
-    const b=$('#'+x+'fsend');b.disabled=true;b.textContent='Invio in corso…';
-    try{const blob=await shrink(file),q=new URLSearchParams({filename:'foto.jpg',title:me,tags:'frame_with_picture'});const d=$('#'+x+'fdesc').value.trim();if(d)q.set('message',d);
-      const r=await fetch(NTFY+'/'+encodeURIComponent(tfoto())+'?'+q,{method:'PUT',body:blob});
-      if(!r.ok)throw r.status;toast('Foto inviata alla Lavagna');file=null;$('#'+x+'file').value='';$('#'+x+'fname').textContent='';$('#'+x+'fdesc').value=''}
-    catch(e){toast('Foto non inviata'+(typeof e==='number'?' (errore '+e+')':': controlla la connessione'))}
-    finally{b.disabled=false;b.textContent='Invia foto'}}}
+/* miniatura per l'elenco sul telefono */
+async function thumb(blob){const url=URL.createObjectURL(blob);try{const img=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url});
+  const k=200/Math.min(img.naturalWidth,img.naturalHeight),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.6)}finally{URL.revokeObjectURL(url)}}
+/* togliere foto dalla Lavagna: un messaggio "CANCELLA" sull'argomento delle foto, con gli id oppure "tutte fino a ora" */
+const fotoDel=what=>pub(tfoto(),JSON.stringify(what),{title:'CANCELLA',priority:1,tags:['wastebasket']});
+function fotoCard(x){let files=[];const sent=()=>LS.get('fotosent',[]);
+  const draw=()=>{const l=sent();$('#'+x+'flist').innerHTML=l.length?l.slice().reverse().map(f=>`<div class="ft"><img src="${f.th}" alt=""><button data-id="${esc(f.id)}">Togli</button></div>`).join(''):'<p class="small none">Nessuna foto mandata da questo telefono.</p>'};
+  draw();
+  $('#'+x+'flist').onclick=async e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id;
+    if(!confirm('Togliere questa foto dalla Lavagna?'))return;await fotoDel({del:[id]});LS.set('fotosent',sent().filter(f=>f.id!==id));draw();toast('Foto tolta dalla Lavagna')};
+  if($('#afall')&&x==='a')$('#afall').onclick=async()=>{if(!confirm('Togliere TUTTE le foto dalla Lavagna?'))return;await fotoDel({all:Math.floor(Date.now()/1000)});LS.set('fotosent',[]);draw();toast('Foto tolte dalla Lavagna')};
+  $('#'+x+'file').onchange=e=>{files=[...e.target.files];$('#'+x+'fname').textContent=files.length?(files.length===1?'Foto scelta: '+files[0].name:files.length+' foto scelte'):''};
+  $('#'+x+'fsend').onclick=async()=>{const me=LS.get('me','');if(!files.length){toast('Scegli prima le foto');return}if(!me){toast('Scrivi prima il tuo nome');return}
+    const b=$('#'+x+'fsend'),d=$('#'+x+'fdesc').value.trim();b.disabled=true;let ok=0,err='';
+    for(let i=0;i<files.length;i++){b.textContent=`Invio ${i+1} di ${files.length}…`;
+      try{const blob=await shrink(files[i]),q=new URLSearchParams({filename:'foto.jpg',title:me,tags:'frame_with_picture'});if(d)q.set('message',d);
+        const r=await fetch(NTFY+'/'+encodeURIComponent(tfoto())+'?'+q,{method:'PUT',body:blob});if(!r.ok)throw r.status;
+        let id='';try{id=(await r.json()).id||''}catch(x){}
+        if(id){const l=sent();l.push({id,time:Date.now(),th:await thumb(blob)});LS.set('fotosent',l.slice(-FOTO_MAX))}ok++}
+      catch(e){err=typeof e==='number'?' (errore '+e+')':': controlla la connessione'}}
+    b.disabled=false;b.textContent='Invia foto';draw();
+    toast(ok===files.length?(ok===1?'Foto inviata alla Lavagna':ok+' foto inviate alla Lavagna'):`Inviate ${ok} foto su ${files.length}`+err);
+    if(ok){files=[];$('#'+x+'file').value='';$('#'+x+'fname').textContent='';$('#'+x+'fdesc').value=''}}}
 
 /* ---------- cosa mostra la Lavagna quando non c'è un avviso ----------
    22-7 schermata notturna (solo ora); 9-22 cornice con le foto, tranne nei 30 minuti prima di un'attività;
@@ -1009,7 +1052,7 @@ const isNight=(n=new Date())=>{const h=n.getHours();return h>=22||h<7};
 const isAwake=()=>Date.now()<awakeUntil;
 function soonItem(){const now=new Date(),d=day();return items().find(a=>!d.done[a.id]&&(at(a.t)-now)/60000<=30&&(now-at(a.t))/60000<=180)}
 function viewMode(){if(isAwake()||person)return 'normal';if(isNight())return 'night';const h=new Date().getHours();if(h>=9&&FOTO.length&&!soonItem())return 'frame';return 'normal'}
-function showFoto(){if(!FOTO.length)return;fIdx%=FOTO.length;const f=FOTO[fIdx];if(fShown===f.id)return;fShown=f.id;
+function showFoto(){if(!FOTO.length){fShown='';$('#fimg').removeAttribute('src');$('#fbg').removeAttribute('src');return}fIdx%=FOTO.length;const f=FOTO[fIdx];if(fShown===f.id)return;fShown=f.id;
   $('#fimg').src=f.url;$('#fbg').src=f.url;
   const cap=[f.from&&('Da '+f.from),f.desc].filter(Boolean).join(' · ');$('#fcap').textContent=cap;$('#fcap').classList.toggle('hide',!cap)}
 function applyMode(){const m=viewMode(),n=new Date();
