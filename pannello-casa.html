@@ -113,7 +113,7 @@ label{display:grid;gap:6px;font-weight:700}
 </style>
 <section id="panel" class="hide">
   <div id="clk"><div id="clock">--:--</div><div id="date"></div>
-    <div id="sys"><div id="netw"><span id="net"><i></i><span id="nett">Collegamento…</span></span><span id="ver">MinaOS 26.12h</span></div>
+    <div id="sys"><div id="netw"><span id="net"><i></i><span id="nett">Collegamento…</span></span><span id="ver">MinaOS 26.12i</span></div>
       <button id="gear" aria-label="Impostazioni (tieni premuto)"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     </div>
   </div>
@@ -313,9 +313,17 @@ label{display:grid;gap:6px;font-weight:700}
 .mono{font-family:ui-monospace,Menlo,monospace;font-size:15px;overflow-wrap:anywhere;background:var(--bg);padding:10px 12px;border-radius:10px}
 .sample{font-size:14px;color:var(--mut)}
 </style>
+<!-- cornice con le foto (9-22) e schermata notturna (22-7): sotto gli avvisi gialli e i messaggi -->
+<div id="frame" class="hide">
+  <div id="fphoto"><img id="fbg" alt=""><img id="fimg" alt=""><div id="fcap" class="hide"></div></div>
+  <div id="fside"><div id="fclock"></div><div id="fdate"></div><div id="fnext"></div>
+    <button id="fcall">Fatti chiamare</button><div id="ftap">Tocca lo schermo per tornare alla Lavagna</div></div>
+</div>
+<div id="night" class="hide"><div id="nclock"></div><div id="ndate"></div></div>
+
 <section id="admin" class="hide">
   <h1>Gestione pannello</h1>
-  <p class="small" style="opacity:.4;margin-top:-6px">MinaOS 26.12h</p>
+  <p class="small" style="opacity:.4;margin-top:-6px">MinaOS 26.12i</p>
 
   <div class="card">
     <h2>Nuovo messaggio per il pannello</h2>
@@ -323,6 +331,14 @@ label{display:grid;gap:6px;font-weight:700}
     <p class="small">Sul pannello comparirà "Messaggio da" seguito da questo nome. Ogni telefono ha il suo.</p>
     <textarea id="mtext" rows="3" placeholder="Scrivi il messaggio…"></textarea>
     <div class="row"><button id="msend" class="pri">Invia al pannello</button></div>
+  </div>
+  <div class="card">
+    <h2>Manda una foto alla Lavagna</h2>
+    <p class="small">Compare nella cornice della Lavagna (dalle 9 alle 22). La Lavagna tiene le ultime 30 foto.</p>
+    <label class="fpick">Scegli la foto<input type="file" id="afile" accept="image/*" hidden></label>
+    <p class="small" id="afname"></p>
+    <input id="afdesc" maxlength="60" placeholder="Descrizione (facoltativa), es. Al mare, agosto">
+    <div class="row"><button id="afsend" class="pri">Invia foto</button></div>
   </div>
 
   <div class="card">
@@ -356,12 +372,20 @@ label{display:grid;gap:6px;font-weight:700}
 
 <section id="solo" class="hide">
   <h1>Messaggi alla Lavagna</h1>
-  <p class="small" style="opacity:.4;margin-top:-6px">MinaOS 26.12h</p>
+  <p class="small" style="opacity:.4;margin-top:-6px">MinaOS 26.12i</p>
   <div class="card">
     <label>Il tuo nome <input id="sme" placeholder="es. Laura" autocomplete="off"></label>
     <p class="small">Sulla Lavagna comparirà "Messaggio da" seguito da questo nome.</p>
     <textarea id="stext" rows="3" placeholder="Scrivi il messaggio…"></textarea>
     <div class="row"><button id="ssend" class="pri">Invia</button></div>
+  </div>
+  <div class="card">
+    <h2>Manda una foto alla Lavagna</h2>
+    <p class="small">Compare nella cornice della Lavagna (dalle 9 alle 22). La Lavagna tiene le ultime 30 foto.</p>
+    <label class="fpick">Scegli la foto<input type="file" id="sfile" accept="image/*" hidden></label>
+    <p class="small" id="sfname"></p>
+    <input id="sfdesc" maxlength="60" placeholder="Descrizione (facoltativa), es. Al mare, agosto">
+    <div class="row"><button id="sfsend" class="pri">Invia foto</button></div>
   </div>
   <div class="card">
     <h2>I tuoi messaggi</h2>
@@ -383,6 +407,25 @@ label{display:grid;gap:6px;font-weight:700}
 .smine .st.ok{color:#3ddc84}
 </style>
 
+<style>
+#frame{position:fixed;inset:0;z-index:4;background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;padding:24px;box-sizing:border-box}
+#fphoto{position:relative;border-radius:22px;overflow:hidden;background:#000}
+#fbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3}
+#fimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .8s}
+#fcap{position:absolute;left:18px;bottom:16px;max-width:calc(100% - 36px);background:rgba(0,0,0,.5);color:#fff;padding:8px 16px;border-radius:12px;font-size:24px;font-weight:700}
+#fside{display:flex;flex-direction:column;gap:16px;min-width:0}
+#fclock{white-space:nowrap;font-size:clamp(80px,10vw,104px);font-weight:800;line-height:.95;letter-spacing:-2px;color:var(--ink)}
+#fdate{font-size:30px;font-weight:700;color:var(--acc,#8fd3ff)}#fdate span{display:block;font-size:44px;font-weight:400;color:var(--ink);line-height:1.05}
+#fnext:empty+#fcall{margin-top:auto}
+#fnext{margin-top:auto;background:#8fd3ff;color:var(--bg);border-radius:20px;padding:16px 20px}#fnext:empty{display:none}
+#fnext .h{font-size:28px;font-weight:700;display:block}#fnext b{display:block;font-size:38px;line-height:1.05;margin-top:4px}
+#fcall{font:inherit;font-weight:700;font-size:22px;background:#ff5c8a;color:#1a0010;border:0;border-radius:16px;padding:14px 10px}
+#ftap{font-size:18px;color:var(--mut);text-align:center}
+#night{position:fixed;inset:0;z-index:4;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+#nclock{font-size:clamp(150px,25vw,300px);font-weight:800;letter-spacing:-4px;line-height:1;color:#6e7c8b}
+#ndate{font-size:46px;color:#4c5866}
+.fpick{display:block;text-align:center;font-weight:700;border:2px dashed var(--mut);border-radius:14px;padding:16px;cursor:pointer}
+</style>
 <div id="toast" class="hide" role="status"></div>
 
 <script>
@@ -683,7 +726,8 @@ function check(){
   }
   if(cur&&cur.type==='m'){maybeMsgCycle();return}
   if(cur)return;
-  if(msgQ.length)showMsg(msgQ[0]);
+  /* di notte (22-8) un messaggio nuovo non si apre: aspetta le 8, o un tocco della mamma */
+  if(msgQ.length&&!(isQuiet()&&!isAwake()))showMsg(msgQ[0]);
 }
 const saveQ=()=>LS.set('msgq',msgQ);
 /* riquadro azzurro accanto al giallo: c'è un messaggio non letto */
@@ -818,7 +862,11 @@ function startPanel(){
   $('#pclose').onclick=()=>$('#pset').classList.add('hide');
   $('#pexit').onclick=async()=>{await stopBeat();LS.set('role',null);location.reload()};
   sub(tp(),'12h',onPanelMsg,on=>{$('#net').classList.toggle('on',on);$('#nett').textContent=on?'Collegato':on===null?'Collegamento…':'Non collegato';if(on)flush()});
-  setInterval(tick,1000);setInterval(()=>{renderPanel();check();upCheck()},15000);beat();setInterval(beat,BEAT_EVERY);
+  fotoLoad().then(applyMode);sub(tfoto(),'72h',onFoto,()=>{});
+  setInterval(()=>{if(viewMode()==='frame'&&FOTO.length>1){fIdx++;showFoto()}},FOTO_EVERY);
+  $('#fcall').onclick=()=>$('#callb').click();
+  document.addEventListener('click',()=>{awakeUntil=Date.now()+AWAKE;applyMode();if(!cur)setTimeout(check,300)},true);
+  setInterval(()=>{tick();applyMode()},1000);setInterval(()=>{renderPanel();check();upCheck()},15000);beat();setInterval(beat,BEAT_EVERY);
   const echo=()=>{if(cfg)send({topic:tp(),message:JSON.stringify(cfg),title:'CONFIG',tags:['config','echo'],priority:1})};setTimeout(echo,20000);setInterval(echo,6*3600000);window.addEventListener('online',beat);setInterval(flush,60000);setInterval(wake,60000);
   setTimeout(check,1500);
   pub(tf(),'Pannello acceso',{priority:2,tags:['computer']});
@@ -845,7 +893,7 @@ function renderLog(){
   $('#log').innerHTML=log.length?log.map(e=>{const t=new Date(e.time*1000);return `<li class="${e.p>=5?'w':''}"><time>${t.toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit'})} ${hm(t)}</time><span>${e.title?`<b>${esc(e.title)}</b> · `:''}${esc(e.msg)}</span></li>`}).join(''):'<li><span></span><span>Ancora niente dal pannello.</span></li>';
 }
 function startAdmin(){
-  showOnly('#admin');
+  showOnly('#admin');fotoCard('a');
   if(LS.get('draft',null))LS.set('draft_seen',true);
   draft=LS.get('draft',null);if(!draft){draft=JSON.parse(JSON.stringify(SAMPLE));draft.items.forEach(a=>a.id=uid())}else $('#sampleNote').classList.add('hide');
   log=LS.get('log',[]);
@@ -902,7 +950,7 @@ function startAdmin(){
    Niente programma, niente avvisi delle attivita'. */
 const tm=n=>{const k=fkey(n).replace(/[^a-z0-9]/g,'');return k?code+'-msg-'+k:''};
 function startSolo(){
-  showOnly('#solo');
+  showOnly('#solo');fotoCard('s');
   let mine=LS.get('mine',[]);
   const save=()=>{mine=mine.slice(-20);LS.set('mine',mine)};
   const render=()=>{$('#smine').innerHTML=mine.length?mine.slice().reverse().map(x=>`<li><span>${esc(x.t)}</span><span class="st${x.r?' ok':''}">${x.r?`${x.h?'Ascoltato':'Letto'} alle ${esc(x.r)}`:`Inviato ${esc(dayLabel(x.time/1000))}${x.q?' (in attesa di invio)':''}`}</span></li>`).join(''):'<li class="small">Nessun messaggio inviato da questo telefono.</li>'};
@@ -924,6 +972,52 @@ function startSolo(){
   else $('#sstate').textContent='Scrivi il tuo nome e riapri la pagina per vedere quando la nonna legge.';
   setInterval(flush,60000);
 }
+
+/* ---------- foto di famiglia ----------
+   Viaggiano come allegato sull'argomento codice-foto del server di casa; la Lavagna le scarica e le tiene
+   nell'archivio dell'iPad (IndexedDB "pc_foto"), al massimo 30. Mai su GitHub. */
+const tfoto=()=>code+'-foto',FOTO_MAX=30,FOTO_EVERY=15000,AWAKE=3*60000;
+let FOTO=[];
+function fotoDb(){return new Promise((ok,ko)=>{const r=indexedDB.open('pc_foto',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)})}
+async function fotoTx(mode,fn){const db=await fotoDb();return new Promise((ok,ko)=>{const t=db.transaction('f',mode),st=t.objectStore('f');const out=fn(st);t.oncomplete=()=>ok(out&&out.result);t.onerror=()=>ko(t.error)})}
+async function fotoLoad(){try{const all=(await fotoTx('readonly',s=>s.getAll()))||[];all.sort((a,b)=>b.time-a.time);
+  for(const x of all.slice(FOTO_MAX))await fotoTx('readwrite',s=>s.delete(x.id));
+  FOTO.forEach(f=>URL.revokeObjectURL(f.url));FOTO=all.slice(0,FOTO_MAX).map(x=>({...x,url:URL.createObjectURL(x.blob)}))}catch(e){}}
+async function onFoto(m){if(!m.attachment||!m.attachment.url)return;
+  try{if(FOTO.some(f=>f.id===m.id))return;const r=await fetch(m.attachment.url);if(!r.ok)return;const blob=await r.blob();
+    const desc=/^You received a file/i.test(m.message||'')?'':String(m.message||'').slice(0,60);
+    await fotoTx('readwrite',s=>s.put({id:m.id,time:m.time,from:m.title||'',desc,blob}));await fotoLoad();fIdx=0;showFoto()}catch(e){}}
+/* invio dal telefono: rimpicciolisce (lato lungo 1600 px, JPEG) e spedisce */
+async function shrink(file){const url=URL.createObjectURL(file);try{const img=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url});
+  const k=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(ok,'image/jpeg',.82))}finally{URL.revokeObjectURL(url)}}
+function fotoCard(x){let file=null;
+  $('#'+x+'file').onchange=e=>{file=e.target.files[0]||null;$('#'+x+'fname').textContent=file?'Foto scelta: '+file.name:''};
+  $('#'+x+'fsend').onclick=async()=>{const me=LS.get('me','');if(!file){toast('Scegli prima una foto');return}if(!me){toast('Scrivi prima il tuo nome');return}
+    const b=$('#'+x+'fsend');b.disabled=true;b.textContent='Invio in corso…';
+    try{const blob=await shrink(file),q=new URLSearchParams({filename:'foto.jpg',title:me,tags:'frame_with_picture'});const d=$('#'+x+'fdesc').value.trim();if(d)q.set('message',d);
+      const r=await fetch(NTFY+'/'+encodeURIComponent(tfoto())+'?'+q,{method:'PUT',body:blob});
+      if(!r.ok)throw r.status;toast('Foto inviata alla Lavagna');file=null;$('#'+x+'file').value='';$('#'+x+'fname').textContent='';$('#'+x+'fdesc').value=''}
+    catch(e){toast('Foto non inviata'+(typeof e==='number'?' (errore '+e+')':': controlla la connessione'))}
+    finally{b.disabled=false;b.textContent='Invia foto'}}}
+
+/* ---------- cosa mostra la Lavagna quando non c'è un avviso ----------
+   22-7 schermata notturna (solo ora); 9-22 cornice con le foto, tranne nei 30 minuti prima di un'attività;
+   un tocco riporta la Lavagna normale per 3 minuti. Avvisi e messaggi passano sempre sopra. */
+let awakeUntil=0,fIdx=0,fShown='';
+const isNight=(n=new Date())=>{const h=n.getHours();return h>=22||h<7};
+const isAwake=()=>Date.now()<awakeUntil;
+function soonItem(){const now=new Date(),d=day();return items().find(a=>!d.done[a.id]&&(at(a.t)-now)/60000<=30&&(now-at(a.t))/60000<=180)}
+function viewMode(){if(isAwake()||person)return 'normal';if(isNight())return 'night';const h=new Date().getHours();if(h>=9&&FOTO.length&&!soonItem())return 'frame';return 'normal'}
+function showFoto(){if(!FOTO.length)return;fIdx%=FOTO.length;const f=FOTO[fIdx];if(fShown===f.id)return;fShown=f.id;
+  $('#fimg').src=f.url;$('#fbg').src=f.url;
+  const cap=[f.from&&('Da '+f.from),f.desc].filter(Boolean).join(' · ');$('#fcap').textContent=cap;$('#fcap').classList.toggle('hide',!cap)}
+function applyMode(){const m=viewMode(),n=new Date();
+  $('#frame').classList.toggle('hide',m!=='frame');$('#night').classList.toggle('hide',m!=='night');
+  if(m==='night'){$('#nclock').textContent=hm(n);$('#ndate').textContent=n.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())}
+  if(m==='frame'){$('#fclock').textContent=hm(n);const w=n.toLocaleDateString('it-IT',{weekday:'long'});$('#fdate').innerHTML=`<span>${esc(w.charAt(0).toUpperCase()+w.slice(1))}</span>${esc(n.toLocaleDateString('it-IT',{day:'numeric',month:'long'}))}`;
+    const d=day(),nx=items().find(a=>!d.done[a.id]&&at(a.t)>n);$('#fnext').innerHTML=nx?`<span class="h">alle ${esc(nx.t)}</span><b>${esc(nx.title)}</b>`:'';
+    $('#fcall').textContent=cfg&&cfg.sender?`Fatti chiamare da ${cfg.sender}`:'Fatti chiamare';showFoto()}}
 
 function start(){if(!role||!code)return setup();role==='panel'?startPanel():role==='msg'?startSolo():startAdmin()}
 start();
