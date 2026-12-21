@@ -48,32 +48,38 @@ label{display:grid;gap:6px;font-weight:700}
     <button id="asPanel" class="pri">Questo è il pannello della mamma</button>
     <button id="asAdmin" class="pri">Questo è il mio telefono (gestione)</button>
   </div>
+  <button id="asMsg">Telefono di un familiare: solo messaggi</button>
   <p id="serr" class="small"></p>
 </section>
 
 <style>
-#panel{min-height:100vh;height:100vh;display:grid;gap:24px;padding:28px 32px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;grid-template-areas:"clk" "next" "foot"}
-#clk{grid-area:clk;display:flex;flex-wrap:nowrap;align-items:center;column-gap:clamp(24px,4vw,56px);row-gap:4px}
-#clock{font-size:clamp(88px,15vw,190px);font-weight:700;line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#panel{min-height:100vh;height:100vh;display:grid;gap:20px;padding:28px 32px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;grid-template-areas:"clk" "next" "foot"}
+/* in alto: ora grande a sinistra; a destra, sopra lo stato (Collegato, rotellina) e sotto giorno e data */
+#clk{grid-area:clk;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"c s" "c d";align-items:center;column-gap:clamp(28px,4vw,56px);row-gap:0}
+#clk #clock{grid-area:c}
+#clk #date{grid-area:d;align-self:start}
+#clk #sys{grid-area:s;justify-self:end;align-self:start;margin-left:0}
+#clock{flex:none;font-size:clamp(110px,19vw,240px);font-weight:700;line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 #date{white-space:nowrap;flex:none;font-size:clamp(36px,5.2vw,66px);line-height:1.08;color:var(--sky);font-weight:700}
-#date span{display:block;font-weight:400;color:var(--ink)}
+#date span{display:block;font-weight:400;color:var(--ink);font-size:1.45em;line-height:1}
 #mid{grid-area:next;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center;min-height:0}
-#mid.two{grid-template-columns:minmax(0,65fr) minmax(0,35fr);align-items:stretch}
+#mid.two{grid-template-columns:minmax(0,60fr) minmax(0,40fr);align-items:stretch}
 #next{align-self:center;background:var(--sky);color:var(--dark);border-radius:28px;padding:30px 36px;display:flex;flex-direction:column;justify-content:center;gap:8px}
-#next .h{font-size:clamp(28px,4vw,46px);font-weight:700;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:14px}
+#next .h{font-size:clamp(34px,5vw,60px);font-weight:700;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:14px}
 #next b{display:block;font-size:clamp(44px,7vw,84px);line-height:1.02;text-transform:uppercase}
-#next .n{font-size:clamp(24px,3vw,34px)}
+#next .n{font-size:clamp(30px,3.9vw,46px);line-height:1.15}
 #mid.two #next{align-self:stretch;padding:28px 30px}
-#mid.two #next .h{font-size:clamp(26px,3.4vw,40px)}
+#mid.two #next .h{font-size:clamp(32px,4.6vw,56px)}
+#mid.two #next .n{font-size:clamp(28px,3.5vw,42px)}
 #mid.two #next b{font-size:clamp(44px,6.6vw,84px)}
 #mid.two #next.free b{font-size:clamp(32px,4vw,48px)}
 #msgs{background:var(--bg2);border-radius:28px;padding:22px 26px;display:flex;flex-direction:column;gap:14px;overflow:hidden;min-height:0}
-#msgs h3{margin:0;font-size:20px;color:var(--mut);display:flex;align-items:center;gap:10px}
+#msgs h3{margin:0;font-size:22px;color:var(--mut);display:flex;align-items:center;gap:10px}
 #msgs h3 i{width:14px;height:14px;border-radius:50%;background:var(--c)}
 #msgs.person h3{font-size:clamp(22px,2.5vw,26px);color:var(--c);white-space:nowrap}
 #msgs.person h3 i{width:18px;height:18px}
-#msgs ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-#msgs li{font-size:clamp(20px,2.2vw,24px);line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#msgs ol{list-style:none;margin:0;padding:0;display:grid;gap:14px;align-content:start;grid-auto-rows:max-content;flex:1 1 auto;min-height:0;overflow:hidden}
+#msgs li{font-size:clamp(23px,2.8vw,30px);line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 #msgs li b{color:var(--sky);margin-right:8px}
 #msgs .none{color:var(--mut);font-size:22px;margin:0}
 #msgs.person{box-shadow:inset 0 0 0 3px var(--c)}
@@ -107,7 +113,7 @@ label{display:grid;gap:6px;font-weight:700}
 </style>
 <section id="panel" class="hide">
   <div id="clk"><div id="clock">--:--</div><div id="date"></div>
-    <div id="sys"><div id="netw"><span id="net"><i></i><span id="nett">Collegamento…</span></span><span id="ver">MinaOS 26.12e</span></div>
+    <div id="sys"><div id="netw"><span id="net"><i></i><span id="nett">Collegamento…</span></span><span id="ver">MinaOS 26.12h</span></div>
       <button id="gear" aria-label="Impostazioni (tieni premuto)"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     </div>
   </div>
@@ -287,8 +293,8 @@ label{display:grid;gap:6px;font-weight:700}
 </div>
 
 <style>
-#admin{max-width:780px;margin:0 auto;padding:32px 18px 80px;display:grid;gap:22px}
-#admin>h1{font-size:40px}
+#admin,#solo{max-width:780px;margin:0 auto;padding:32px 18px 80px;display:grid;gap:22px}
+#admin>h1,#solo>h1{font-size:40px}
 .card{background:var(--bg2);border-radius:22px;padding:20px;display:grid;gap:14px}
 .card h2{font-size:26px}
 .it{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px;grid-template-columns:130px minmax(0,1fr)}
@@ -309,7 +315,7 @@ label{display:grid;gap:6px;font-weight:700}
 </style>
 <section id="admin" class="hide">
   <h1>Gestione pannello</h1>
-  <p class="small" style="opacity:.4;margin-top:-6px">MinaOS 26.12e</p>
+  <p class="small" style="opacity:.4;margin-top:-6px">MinaOS 26.12h</p>
 
   <div class="card">
     <h2>Nuovo messaggio per il pannello</h2>
@@ -347,6 +353,35 @@ label{display:grid;gap:6px;font-weight:700}
     <div class="row"><button id="copyt">Copia argomento</button><button id="reset">Cambia codice o ruolo</button></div>
   </div>
 </section>
+
+<section id="solo" class="hide">
+  <h1>Messaggi alla Lavagna</h1>
+  <p class="small" style="opacity:.4;margin-top:-6px">MinaOS 26.12h</p>
+  <div class="card">
+    <label>Il tuo nome <input id="sme" placeholder="es. Laura" autocomplete="off"></label>
+    <p class="small">Sulla Lavagna comparirà "Messaggio da" seguito da questo nome.</p>
+    <textarea id="stext" rows="3" placeholder="Scrivi il messaggio…"></textarea>
+    <div class="row"><button id="ssend" class="pri">Invia</button></div>
+  </div>
+  <div class="card">
+    <h2>I tuoi messaggi</h2>
+    <p class="small" id="sstate">Collegamento…</p>
+    <ol id="smine" class="smine"></ol>
+  </div>
+  <div class="card">
+    <h2>Notifiche sul telefono</h2>
+    <p class="small">Nell'app ntfy usa questo server e iscriviti a questo argomento: ricevi solo l'esito dei tuoi messaggi.</p>
+    <div><b>Server</b><div class="mono">https://homeserver.tail132d8a.ts.net</div></div>
+    <div><b>Argomento</b><div class="mono" id="stopic"></div></div>
+    <div class="row"><button id="scopy">Copia argomento</button><button id="sreset">Cambia codice o ruolo</button></div>
+  </div>
+</section>
+<style>
+.smine{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.smine li{background:var(--bg);border-radius:12px;padding:10px 14px;display:grid;gap:4px}
+.smine .st{font-size:15px;color:var(--mut)}
+.smine .st.ok{color:#3ddc84}
+</style>
 
 <div id="toast" class="hide" role="status"></div>
 
@@ -453,19 +488,31 @@ let ring=null;
 let ringEnd=null;
 let annT=null;
 /* suono dell'attività: beep ogni "every" ms, annuncio a voce ogni 3 beep (saltato mentre è a schermo il suggerimento "Prima...") */
-function startRing(text,every,maxMs){stopRing();let n=0;const go=()=>{const bell=cur&&cur.type==='a'&&cur.second;if(bell){dindon();again($('#aav'),'ding');again($('#aav2'),'ding')}else beep();if(n%3===0&&!hintT){clearTimeout(annT);annT=setTimeout(()=>{annT=null;if(!hintT)say(text)},1300)}n++};go();ring=setInterval(go,every);if(maxMs)ringEnd=setTimeout(()=>{clearInterval(ring);ring=null},maxMs)}
-function stopRing(){talk(false);clearInterval(ring);ring=null;clearTimeout(ringEnd);clearTimeout(annT);annT=null;try{speechSynthesis.cancel()}catch(e){}}
-/* suono dei messaggi: 5 beep ogni 6 s (voce solo al primo), pausa di 10 minuti, altri 5 beep, poi silenzio.
+/* Avviso giallo (primo e secondo uguali, il secondo con il din-don):
+   due gruppi di 6 suoni, uno ogni 10 secondi, ai minuti 0 e 11; la voce ai minuti 0, 2, 4 e 11.
+   I tempi contano dall'inizio dell'avviso: se l'iPad si riapre a meta', suona solo quello che manca;
+   se l'avviso compare in ritardo e non c'e' un gruppo vicino, ne suona subito uno. */
+const RING_GROUPS=[0,11*60000],RING_N=6,RING_EVERY=10000,RING_VOICE=[0,2*60000,4*60000,11*60000];
+let ringT=[];
+function ringSound(){const bell=cur&&cur.type==='a'&&cur.second;if(bell){dindon();again($('#aav'),'ding');again($('#aav2'),'ding')}else beep()}
+function ringVoice(text){if(hintT)return;clearTimeout(annT);annT=setTimeout(()=>{annT=null;if(!hintT)say(text)},1300)}
+function startRing(text,from){stopRing();const el=Date.now()-from<20000?0:Date.now()-from, /* pochi secondi di ritardo (controllo ogni 15 s): si parte da adesso */T=(f,ms)=>ringT.push(setTimeout(f,Math.max(0,ms)));
+  let groups=RING_GROUPS.filter(g=>g+(RING_N-1)*RING_EVERY>=el),voices=RING_VOICE.filter(v=>v>=el-5000);
+  if(el>60000&&!groups.some(g=>g-el<=120000)){groups=[el,...groups];voices=[el,...voices]}
+  for(const g of groups)for(let i=0;i<RING_N;i++){const at=g+i*RING_EVERY;if(at>=el-1000)T(ringSound,at-el)}
+  for(const v of voices)T(()=>ringVoice(text),v-el)}
+function stopRing(){talk(false);ringT.forEach(clearTimeout);ringT=[];clearTimeout(annT);annT=null;try{speechSynthesis.cancel()}catch(e){}}
+/* suono dei messaggi: 5 suoni, uno ogni 12 s (la voce una volta sola, all'arrivo), pausa di 10 minuti, altri 5 suoni, poi silenzio.
    Dalle 22:00 alle 8:00 i messaggi compaiono senza suonare. */
-const MSG_BEEPS=5,MSG_EVERY=6000,MSG_PAUSE=10*60000;
+const MSG_BEEPS=5,MSG_EVERY=12000,MSG_PAUSE=10*60000;
 const isQuiet=(d=new Date())=>{const h=d.getHours();return h>=22||h<8};
 let msgT=[];
 function stopMsgRing(){endIntro();msgT.forEach(clearTimeout);msgT=[]}
 function startMsgCycle(m){
   stopMsgRing();m.cycle='run';m.cday=dkey();saveQ();
-  const block=start=>{msgT.push(setTimeout(()=>{if(!isQuiet())intro(fromOf(m))},start));for(let i=0;i<MSG_BEEPS;i++)msgT.push(setTimeout(()=>{if(isQuiet()){stopMsgRing();return}knock();if(i===0)msgT.push(setTimeout(()=>say(`Hai un messaggio da ${fromOf(m)}`),1300))},start+INTRO_MS+i*MSG_EVERY))};
+  const block=(start,voice)=>{msgT.push(setTimeout(()=>{if(!isQuiet())intro(fromOf(m))},start));for(let i=0;i<MSG_BEEPS;i++)msgT.push(setTimeout(()=>{if(isQuiet()){stopMsgRing();return}knock();if(i===0&&voice)msgT.push(setTimeout(()=>say(`Hai un messaggio da ${fromOf(m)}`),1300))},start+INTRO_MS+i*MSG_EVERY))};
   const second=INTRO_MS+(MSG_BEEPS-1)*MSG_EVERY+MSG_PAUSE;
-  block(0);block(second);
+  block(0,true);block(second,false);
   msgT.push(setTimeout(()=>{m.cycle='done';saveQ();msgT=[]},second+INTRO_MS+(MSG_BEEPS-1)*MSG_EVERY+2000));
 }
 let wl=null;
@@ -505,8 +552,8 @@ const INTRO_MS=4100;
 const pals=(name,x)=>Object.values(FACES).filter(f=>f[x+'0']&&f.k!==fkey(name)).sort((a,b)=>a.name.localeCompare(b.name)).map(f=>f.name);
 /* secondo avviso: suonano la campanella in due, se c'e' un altro volto */
 function bellFaces(){const on=cur&&cur.type==='a'&&cur.second,p=on?pals(who(),'c')[0]:null;pose($('#aav'),on?'c':'');$('#aavw2').classList.toggle('hide',!p);if(p){drawFace(p,$('#aav2'));pose($('#aav2'),'c')}}
-/* bussa: pugno, schermo che trema e toc-toc insieme */
-function knock(){const open=!$('#intro').classList.contains('hide');pose($('#mav'),'b');again($('#mav'),'knock');if(open)again($('#iav'),'knock');again(open?$('#intro'):$('#msg'),'shake');toc()}
+/* bussa: pugno e toc-toc insieme (lo schermo non trema: solo audio) */
+function knock(){const open=!$('#intro').classList.contains('hide');pose($('#mav'),'b');again($('#mav'),'knock');if(open)again($('#iav'),'knock');toc()}
 function note(f,f2,t,len,vol,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+len*.6);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.02)}
 function toc(){if(!ac)return;try{ac.resume();const t=ac.currentTime+.15;for(const d of [0,.34,.68]){note(980,520,t+d,.11,.9,'triangle');note(1900,900,t+d,.05,.35,'square')}}catch(e){}}
 function dindon(){if(!ac)return;try{ac.resume();const t=ac.currentTime;for(const d of [0,.5,1])for(const [f,v] of [[1568,.6],[3136,.2]]){note(f,0,t+d,.45,v,'sine');note(f*.794,0,t+d+.25,.45,v,'sine')}}catch(e){}}
@@ -530,17 +577,21 @@ function initFaces(){
 }
 
 /* ---------- setup ---------- */
-function showOnly(id){for(const s of ['#setup','#panel','#admin'])$(s).classList.toggle('hide',s!==id)}
+function showOnly(id){for(const s of ['#setup','#panel','#admin','#solo'])$(s).classList.toggle('hide',s!==id)}
 function setup(){
   showOnly('#setup');$('#code').value=code;
   $('#gen').onclick=()=>{const a=new Uint8Array(12);crypto.getRandomValues(a);$('#code').value='casa-'+[...a].map(b=>b.toString(36).padStart(2,'0')).join('').slice(0,20)};
   const pick=r=>{const c=$('#code').value.trim();if(!/^[A-Za-z0-9_-]{12,50}$/.test(c)){$('#serr').textContent='Il codice deve avere da 12 a 50 caratteri: lettere, numeri, - o _. Tocca "Genera un codice nuovo".';return}
     code=c;role=r;LS.set('code',c);LS.set('role',r);start()};
-  $('#asPanel').onclick=()=>pick('panel');$('#asAdmin').onclick=()=>pick('admin');
+  $('#asPanel').onclick=()=>pick('panel');$('#asAdmin').onclick=()=>pick('admin');$('#asMsg').onclick=()=>pick('msg');
 }
 
 /* ---------- panel ---------- */
-let cfg=null,st={},msgQ=[],cur=null;
+let cfg=null,st={},msgQ=[],cur=null,upCombo=false;
+/* alle 10:00, se stamattina nessuno ha toccato la Lavagna, avvisa Marco (una volta al giorno) */
+const UP_BY=10;
+function upCheck(){const n=new Date(),k=dkey();if(n.getHours()<UP_BY||LS.get('alzata','')===k||LS.get('alzata_avviso','')===k)return;
+  LS.set('alzata_avviso',k);pub(tf(),`Sono le ${hm(n)} e stamattina nessuno ha ancora toccato la Lavagna`,{title:'La mamma non si è ancora vista',priority:5,tags:['warning']})}
 function day(){const k=dkey();if(!st[k])st={[k]:{done:{},snooze:{},missed:{}}};return st[k]}
 const saveSt=()=>LS.set('st',st);
 const inRange=(a,k=dkey())=>(!a.from||a.from<=k)&&(!a.to||a.to>=k);
@@ -576,7 +627,11 @@ function renderMsgs(){
   const show=!!html;$('#mid').classList.toggle('two',show);
   if(k===msgsKey)return;msgsKey=k;el.className=(show?'':'hide ')+cls;el.innerHTML=html;
   if(person)el.style.setProperty('--c',famColor(person.name));
+  fitMsgs();
 }
+/* se i messaggi non entrano tutti nella colonna, tiene solo quelli che entrano interi (i piu' recenti) */
+function fitMsgs(){const ol=$('#msgs ol');if(!ol)return;requestAnimationFrame(()=>{while(ol.children.length>1&&ol.scrollHeight>ol.clientHeight+2)ol.lastElementChild.remove()})}
+addEventListener('resize',()=>{msgsKey='';renderMsgs()});
 function showPerson(n){
   clearTimeout(personT);person={name:n,until:Date.now()+30000};
   personT=setTimeout(()=>{person=null;renderFam();renderMsgs()},30000);
@@ -654,11 +709,8 @@ function maybeMsgCycle(){
   if((cur.m.cycle==='done'&&cur.m.cday===dkey())||isQuiet())return;
   startMsgCycle(cur.m);
 }
-/* Suoni dell'avviso giallo:
-   1° avviso all'ora stabilita, suona per 10 minuti;
-   2° avviso quando a Marco parte "Attività non confermata" (30 minuti di solito), suona per altri 5 minuti;
-   poi silenzio, ma lo schermo resta giallo finché non si tocca Fatto. */
-const RING1=10*60000,RING2=5*60000;
+/* Avviso giallo: 1° avviso all'ora stabilita; 2° avviso quando a Marco parte "Attività non confermata" (30 minuti di solito).
+   Suoni e voce: vedi startRing. Poi silenzio, ma lo schermo resta giallo finché non si tocca Fatto. */
 const alertText=a=>`${a.kind==='med'?'È ora della medicina. ':''}${a.title}. ${a.note||''}`;
 function showAlert(a){
   endIntro();
@@ -667,12 +719,12 @@ function showAlert(a){
   $('#akind').innerHTML=(a.kind==='med'?PILL+'È ora della medicina':BELL+'Promemoria delle '+esc(a.t))+(cur.second?' · secondo avviso':'');
   $('#atitle').textContent=a.title;$('#anote').textContent=a.note||'';
   endHint();syncSplit();drawFace(who(),$('#aav'));bellFaces();$('#aavw').classList.toggle('hide',!(cfg&&cfg.sender));$('#alert').classList.remove('hide');
-  startRing((cur.second?'Secondo avviso. ':'')+alertText(a),6000,cur.second?RING2:Math.min(RING1,Math.max(60000,(miss-lateMin)*60000)));
+  startRing((cur.second?'Secondo avviso. ':'')+alertText(a),cur.second?cur.due+miss*60000:cur.due);
 }
 function secondAlert(){
   const a=cur.a;cur.second=true;bellFaces();
   $('#akind').innerHTML=(a.kind==='med'?PILL+'È ora della medicina':BELL+'Promemoria delle '+esc(a.t))+' · secondo avviso';
-  startRing('Secondo avviso. '+alertText(a),6000,RING2);
+  startRing('Secondo avviso. '+alertText(a),cur.due+(+cfg.miss||30)*60000);
 }
 /* Ultimi messaggi: quelli letti negli ultimi 2 giorni, salvati solo su questo iPad */
 const HIST_DAYS=2;
@@ -730,12 +782,18 @@ function startPanel(){
   initFaces();tick();renderPanel();
   if(!unlocked)$('#sbar').classList.remove('hide');
   document.addEventListener('click',e=>{if(!unlocked)unlock();
+    /* primo tocco della mattina (dalle 5): "la mamma si e' alzata". Se e' Fatto, un solo avviso con le due cose */
+    if(new Date().getHours()>=5&&LS.get('alzata','')!==dkey()){LS.set('alzata',dkey());
+      if(e.target.closest('#adone')&&cur&&cur.type==='a')upCombo=true;
+      else pub(tf(),`La mamma si è alzata alle ${hm(new Date())}`,{title:'Buongiorno',priority:3,tags:['sunrise']})}
     /* buongiorno: una volta al giorno, primo tocco tra le 6 e le 11, se non c'e' altro da mostrare */
     const h=new Date().getHours();if(h<6||h>10||cur||msgQ.length||LS.get('hello','')===dkey()||e.target.closest('button,#tb,#pset'))return;
     setTimeout(()=>{check();if(!cur&&intro(who(),true))LS.set('hello',dkey())},350)},{capture:true});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){wake();tick();renderPanel();check();beat()}});
   $('#adone').onclick=()=>{if(!cur||cur.type!=='a')return;const a=cur.a,d=day(),n=hm(new Date()),old=cur.day!==dkey();if(!old){d.done[a.id]=n;saveSt()}
-    pub(tf(),`${a.title} (${old?'ieri, ':''}${a.t}) fatta alle ${n}${!old&&d.missed[a.id]?', in ritardo':''}`,{title:'Confermato',priority:3,tags:['white_check_mark']});closeOv()};
+    const txt=`${a.title} (${old?'ieri, ':''}${a.t}) fatta alle ${n}${!old&&d.missed[a.id]?', in ritardo':''}`;
+    if(upCombo){upCombo=false;pub(tf(),'La mamma si è alzata: '+txt,{title:'Buongiorno',priority:3,tags:['sunrise','white_check_mark']})}
+    else pub(tf(),txt,{title:'Confermato',priority:3,tags:['white_check_mark']});closeOv()};
   const openMsg=listen=>{if(!cur||cur.type!=='m')return;stopMsgRing();stopRing();$('#msg').classList.add('open');cur.opened=true;cur.m.cycle='done';cur.m.cday=dkey();saveQ();cur.heard=cur.heard||listen;
     $('#mtextv').classList.remove('hide');$('#mchoose').classList.add('hide');$('#mafter').classList.remove('hide');
     if(listen)setTimeout(()=>{if(cur&&cur.type==='m')say(cur.m.message,true)},150)};
@@ -747,7 +805,11 @@ function startPanel(){
   $('#fam').onclick=e=>{const b=e.target.closest('.fam');if(b)showPerson(b.dataset.n)};
   $('#mread').onclick=()=>{if(!cur||cur.type!=='m')return;const m=cur.m;msgQ=msgQ.filter(x=>x.id!==m.id&&!(x.message===m.message&&(x.title||'')===(m.title||'')));LS.set('msgq',msgQ);
     {const lim=Date.now()/1000-HIST_DAYS*86400;const hs=LS.get('hist',[]).filter(h=>h.time>=lim&&h.id!==m.id);hs.push({id:m.id,time:m.time,from:fromOf(m),message:m.message});LS.set('hist',hs.slice(-30))}
-    pub(tf(),`${cur.heard?'Ha ascoltato':'Ha letto'} il messaggio di ${fromOf(m)}: "${m.message.slice(0,80)}${m.message.length>80?'…':''}"`,{priority:2,tags:['envelope']});closeOv()};
+    const ex=`"${m.message.slice(0,80)}${m.message.length>80?'…':''}"`;
+    pub(tf(),`${cur.heard?'Ha ascoltato':'Ha letto'} il messaggio di ${fromOf(m)}: ${ex}`,{priority:2,tags:['envelope']});
+    /* esito anche a chi ha scritto, sul suo argomento personale (es. Laura) */
+    if(tm(fromOf(m)))pub(tm(fromOf(m)),`${cur.heard?'Ha ascoltato':'Ha letto'} il tuo messaggio: ${ex}`,{title:'Lavagna',priority:3,tags:['envelope']});
+    closeOv()};
   $('#callb').onclick=()=>panelBtn('La mamma chiede di essere chiamata',{title:'Richiesta di chiamata',priority:5,tags:['telephone_receiver']},`Richiesta inviata a ${who()}`);
   let lp;const g=$('#gear');
   g.addEventListener('pointerdown',()=>{lp=setTimeout(()=>{$('#pcode').textContent='Codice famiglia: '+code;$('#pset').classList.remove('hide')},1500)});
@@ -756,7 +818,7 @@ function startPanel(){
   $('#pclose').onclick=()=>$('#pset').classList.add('hide');
   $('#pexit').onclick=async()=>{await stopBeat();LS.set('role',null);location.reload()};
   sub(tp(),'12h',onPanelMsg,on=>{$('#net').classList.toggle('on',on);$('#nett').textContent=on?'Collegato':on===null?'Collegamento…':'Non collegato';if(on)flush()});
-  setInterval(tick,1000);setInterval(()=>{renderPanel();check()},15000);beat();setInterval(beat,BEAT_EVERY);
+  setInterval(tick,1000);setInterval(()=>{renderPanel();check();upCheck()},15000);beat();setInterval(beat,BEAT_EVERY);
   const echo=()=>{if(cfg)send({topic:tp(),message:JSON.stringify(cfg),title:'CONFIG',tags:['config','echo'],priority:1})};setTimeout(echo,20000);setInterval(echo,6*3600000);window.addEventListener('online',beat);setInterval(flush,60000);setInterval(wake,60000);
   setTimeout(check,1500);
   pub(tf(),'Pannello acceso',{priority:2,tags:['computer']});
@@ -835,7 +897,35 @@ function startAdmin(){
   setInterval(flush,60000);
 }
 
-function start(){if(!role||!code)return setup();role==='panel'?startPanel():startAdmin()}
+/* ---------- telefono di un familiare: solo messaggi ----------
+   Ogni familiare ha il suo argomento (codice-msg-nome): la Lavagna ci manda "Ha letto il tuo messaggio".
+   Niente programma, niente avvisi delle attivita'. */
+const tm=n=>{const k=fkey(n).replace(/[^a-z0-9]/g,'');return k?code+'-msg-'+k:''};
+function startSolo(){
+  showOnly('#solo');
+  let mine=LS.get('mine',[]);
+  const save=()=>{mine=mine.slice(-20);LS.set('mine',mine)};
+  const render=()=>{$('#smine').innerHTML=mine.length?mine.slice().reverse().map(x=>`<li><span>${esc(x.t)}</span><span class="st${x.r?' ok':''}">${x.r?`${x.h?'Ascoltato':'Letto'} alle ${esc(x.r)}`:`Inviato ${esc(dayLabel(x.time/1000))}${x.q?' (in attesa di invio)':''}`}</span></li>`).join(''):'<li class="small">Nessun messaggio inviato da questo telefono.</li>'};
+  const me=()=>LS.get('me','');
+  $('#sme').value=me();$('#stopic').textContent=tm(me())||'(scrivi prima il tuo nome)';render();
+  $('#sme').oninput=e=>{LS.set('me',e.target.value.trim());$('#stopic').textContent=tm(me())||'(scrivi prima il tuo nome)'};
+  $('#ssend').onclick=async()=>{const t=$('#stext').value.trim();if(!t)return;if(!me()){toast('Scrivi prima il tuo nome, qui sopra');$('#sme').focus();return}
+    const ok=await pub(tp(),t,{title:me(),priority:4});$('#stext').value='';mine.push({t,time:Date.now(),q:!ok});save();render();
+    toast(ok?'Messaggio inviato':failMsg('lo invio appena posso'))};
+  $('#scopy').onclick=async()=>{if(!tm(me())){toast('Scrivi prima il tuo nome');return}try{await navigator.clipboard.writeText(tm(me()));toast('Copiato')}catch(e){toast('Copia non riuscita: tieni premuto sul testo')}};
+  $('#sreset').onclick=()=>{LS.set('role',null);location.reload()};
+  const topic=tm(me());
+  if(topic)sub(topic,'72h',m=>{
+    /* "Ha letto il tuo messaggio: "testo"" -> segna come letto il messaggio con lo stesso testo */
+    const x=/"([\s\S]*)"$/.exec(m.message||'');if(!x)return;const txt=x[1].replace(/…$/,'');
+    const it=mine.find(y=>!y.r&&y.t.startsWith(txt)&&y.time<=m.time*1000+60000);if(!it)return;
+    it.r=hm(new Date(m.time*1000));it.h=/ascoltato/i.test(m.message);it.q=false;save();render()},
+    on=>{$('#sstate').textContent=on?'Collegato':on===null?'Collegamento in corso…':'Non collegato, riprovo da solo…';if(on)flush().then(()=>{if(!LS.get('outbox',[]).length&&mine.some(y=>y.q)){mine.forEach(y=>y.q=false);save();render()}})});
+  else $('#sstate').textContent='Scrivi il tuo nome e riapri la pagina per vedere quando la nonna legge.';
+  setInterval(flush,60000);
+}
+
+function start(){if(!role||!code)return setup();role==='panel'?startPanel():role==='msg'?startSolo():startAdmin()}
 start();
 }
 </script>
