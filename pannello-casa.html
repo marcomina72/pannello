@@ -113,7 +113,7 @@ label{display:grid;gap:6px;font-weight:700}
 </style>
 <section id="panel" class="hide">
   <div id="clk"><div id="clock">--:--</div><div id="date"></div>
-    <div id="sys"><div id="netw"><span id="net"><i></i><span id="nett">Collegamento…</span></span><span id="ver">MinaOS 26.12k</span></div>
+    <div id="sys"><div id="netw"><span id="net"><i></i><span id="nett">Collegamento…</span></span><span id="ver">MinaOS 26.12l</span></div>
       <button id="gear" aria-label="Impostazioni (tieni premuto)"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     </div>
   </div>
@@ -232,7 +232,10 @@ label{display:grid;gap:6px;font-weight:700}
 #faces h3{margin:0;font-size:26px}
 #faces .f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 #fdemo{background:var(--bg)}
-#flist{display:flex;flex-wrap:wrap;gap:12px}
+#flist,#rlist{display:flex;flex-wrap:wrap;gap:12px}
+#rics{display:grid;gap:14px;background:var(--bg2);border-radius:22px;padding:20px;margin-top:16px}#rics h3{margin:0;font-size:26px}
+#rlist>div{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:16px;padding:8px 12px}
+#rlist img{width:56px;height:56px;border-radius:10px;object-fit:cover}#rlist small{display:block;color:var(--mut)}
 #flist>div{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:16px;padding:8px 12px}
 #flist img{width:56px;height:56px;border-radius:50%;object-fit:cover}
 
@@ -290,6 +293,12 @@ label{display:grid;gap:6px;font-weight:700}
     <div id="flist"></div>
     <label>File del volto <input type="file" id="ffile"></label>
   </div>
+  <div id="rics">
+    <h3>Ricorrenze</h3>
+    <p>Natale, Capodanno, Pasqua e compleanni: immagine e suono restano solo su questo dispositivo e tornano ogni anno. Scegli uno o più file, per esempio ricorrenza-natale.json.</p>
+    <div id="rlist"></div>
+    <label>File delle ricorrenze <input type="file" id="rfile" multiple></label>
+  </div>
 </div>
 
 <style>
@@ -315,7 +324,7 @@ label{display:grid;gap:6px;font-weight:700}
 </style>
 <!-- cornice con le foto (9-22) e schermata notturna (22-7): sotto gli avvisi gialli e i messaggi -->
 <div id="frame" class="hide">
-  <div id="fphoto"><img id="fbg" alt=""><img id="fimg" alt=""><div id="fcap" class="hide"></div></div>
+  <div id="fphoto"><img id="fbg" alt=""><img id="fimg" alt=""><video id="fvid" class="hide" muted playsinline preload="auto"></video><div id="fcap" class="hide"></div></div>
   <div id="fside"><div id="fclock"></div><div id="fdate"></div><div id="fnext"></div>
     <button id="fcall">Fatti chiamare</button><div id="ftap">Tocca lo schermo per tornare alla Lavagna</div></div>
 </div>
@@ -323,7 +332,7 @@ label{display:grid;gap:6px;font-weight:700}
 
 <section id="admin" class="hide">
   <h1>Gestione pannello</h1>
-  <p class="small" style="opacity:.4;margin-top:-6px">MinaOS 26.12k</p>
+  <p class="small" style="opacity:.4;margin-top:-6px">MinaOS 26.12l</p>
 
   <div class="card">
     <h2>Nuovo messaggio per il pannello</h2>
@@ -375,7 +384,7 @@ label{display:grid;gap:6px;font-weight:700}
 
 <section id="solo" class="hide">
   <h1>Messaggi alla Lavagna</h1>
-  <p class="small" style="opacity:.4;margin-top:-6px">MinaOS 26.12k</p>
+  <p class="small" style="opacity:.4;margin-top:-6px">MinaOS 26.12l</p>
   <div class="card">
     <label>Il tuo nome <input id="sme" placeholder="es. Laura" autocomplete="off"></label>
     <p class="small">Sulla Lavagna comparirà "Messaggio da" seguito da questo nome.</p>
@@ -413,19 +422,20 @@ label{display:grid;gap:6px;font-weight:700}
 </style>
 
 <style>
-#frame{position:fixed;inset:0;z-index:4;background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;padding:24px;box-sizing:border-box}
+#frame{position:fixed;inset:0;z-index:4;background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:18px;padding:18px;box-sizing:border-box}
 #fphoto{position:relative;border-radius:22px;overflow:hidden;background:#000}
-#fbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3}
-#fimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;transition:opacity .8s}
+#fbg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(22px) brightness(.7)}
+#fimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .8s}
+#fvid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent}
 #fcap{position:absolute;left:18px;bottom:16px;max-width:calc(100% - 36px);background:rgba(0,0,0,.5);color:#fff;padding:8px 16px;border-radius:12px;font-size:24px;font-weight:700}
 #fside{display:flex;flex-direction:column;gap:16px;min-width:0}
-#fclock{white-space:nowrap;font-size:clamp(80px,10vw,104px);font-weight:800;line-height:.95;letter-spacing:-2px;color:var(--ink)}
-#fdate{font-size:30px;font-weight:700;color:var(--acc,#8fd3ff)}#fdate span{display:block;font-size:44px;font-weight:400;color:var(--ink);line-height:1.05}
+#fclock{white-space:nowrap;font-size:clamp(64px,8.2vw,84px);font-weight:800;line-height:.95;letter-spacing:-2px;color:var(--ink)}
+#fdate{font-size:24px;font-weight:700;color:var(--acc,#8fd3ff)}#fdate span{display:block;font-size:36px;font-weight:400;color:var(--ink);line-height:1.05}
 #fnext:empty+#fcall{margin-top:auto}
 #fnext{margin-top:auto;background:#8fd3ff;color:var(--bg);border-radius:20px;padding:16px 20px}#fnext:empty{display:none}
-#fnext .h{font-size:28px;font-weight:700;display:block}#fnext b{display:block;font-size:38px;line-height:1.05;margin-top:4px}
-#fcall{font:inherit;font-weight:700;font-size:22px;background:#ff5c8a;color:#1a0010;border:0;border-radius:16px;padding:14px 10px}
-#ftap{font-size:18px;color:var(--mut);text-align:center}
+#fnext .h{font-size:22px;font-weight:700;display:block}#fnext b{display:block;font-size:30px;line-height:1.05;margin-top:4px}
+#fcall{font:inherit;font-weight:700;font-size:18px;background:#ff5c8a;color:#1a0010;border:0;border-radius:16px;padding:14px 10px}
+#ftap{font-size:15px;color:var(--mut);text-align:center}
 #night{position:fixed;inset:0;z-index:4;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 #nclock{font-size:clamp(150px,25vw,300px);font-weight:800;letter-spacing:-4px;line-height:1;color:#6e7c8b}
 #ndate{font-size:46px;color:#4c5866}
@@ -627,10 +637,42 @@ function talk(on,smile,max){clearTimeout(talkT);clearTimeout(talkEnd);const b=$(
   talkEnd=setTimeout(()=>talk(false),max)}
 function demoFace(k,x){const alt=k.charCodeAt(0)%2===0,h=alt?'#7a3f1d':'#3b3f46',m={n:'<path d="M84 146q16 5 32 0" fill="none" stroke="#7c3b34" stroke-width="5" stroke-linecap="round"/>',s:'<path d="M74 140q26 28 52 0z" fill="#fff" stroke="#7c3b34" stroke-width="4" stroke-linejoin="round"/>',o:'<ellipse cx="100" cy="148" rx="15" ry="13" fill="#7c2f36"/>'}[x];
   return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="480" height="480"><rect width="200" height="200" fill="#cfe6fa"/>${alt?`<path d="M40 100q0-72 60-72t60 72v70H40z" fill="${h}"/>`:''}<path d="M30 200q8-34 70-34t70 34z" fill="${alt?'#d9577d':'#2f6db3'}"/><rect x="84" y="150" width="32" height="30" fill="#e2a783"/><path d="M52 96q0-52 48-52t48 52q0 72-48 72t-48-72z" fill="#f2bd9a"/><path d="M48 98q-4-64 52-64t52 64q-8-30-30-36-34 8-60-2-10 12-14 38z" fill="${h}"/><circle cx="80" cy="106" r="6" fill="#26313d"/><circle cx="120" cy="106" r="6" fill="#26313d"/><path d="M70 91q10-6 19 0M111 91q9-6 19 0" fill="none" stroke="${h}" stroke-width="5" stroke-linecap="round"/><path d="M100 110q-6 14 2 15" fill="none" stroke="#cf8f6c" stroke-width="4" stroke-linecap="round"/>${m}</svg>`)}
+/* ---------- ricorrenze (archivio sull'iPad "pc_ricorrenze") ----------
+   file ricorrenza-....json: {tipo:'ricorrenza-pannello', nome, quando:'MM-GG' o 'pasqua', dalle:'HH:MM', immagine, video?, suono?, didascalia?}
+   Il giorno della ricorrenza, dall'ora "dalle", entra nella cornice ogni 5 foto per 15 s; il suono una volta sola. */
+let RICS=[];
+function ricDb(){return new Promise((ok,ko)=>{const r=indexedDB.open('pc_ricorrenze',1);r.onupgradeneeded=()=>r.result.createObjectStore('r',{keyPath:'k'});r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)})}
+async function ricTx(mode,fn){const db=await ricDb();return new Promise((ok,ko)=>{const t=db.transaction('r',mode),st=t.objectStore('r');const out=fn(st);t.oncomplete=()=>ok(out&&out.result);t.onerror=()=>ko(t.error)})}
+const d2b=u=>{const bin=atob(u.split(',')[1]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:u.slice(5,u.indexOf(';'))})};
+async function loadRics(){try{const all=(await ricTx('readonly',s=>s.getAll()))||[];RICS.forEach(r=>{URL.revokeObjectURL(r.img);r.vid&&URL.revokeObjectURL(r.vid)});
+  RICS=all.map(r=>({...r,img:URL.createObjectURL(r.imgB),vid:r.vidB?URL.createObjectURL(r.vidB):''}))}catch(e){}}
+/* Pasqua (calendario gregoriano, metodo di Gauss/Meeus) */
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return String(mo).padStart(2,'0')+'-'+String(da).padStart(2,'0')}
+function ricToday(n=new Date()){const md=String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0'),hhmm=hm(n);
+  return RICS.find(r=>(r.quando==='pasqua'?easter(n.getFullYear()):r.quando)===md&&hhmm>=(r.dalle||'09:00'))}
+const ricWhen=r=>r.quando==='pasqua'?'data calcolata ogni anno':(([m,d])=>`${+d} ${['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'][m-1]}`)(r.quando.split('-'));
+function listRics(){$('#rlist').innerHTML=RICS.length?RICS.slice().sort((a,b)=>(a.quando>b.quando?1:-1)).map(r=>`<div><img src="${r.img}" alt=""><span><b>${esc(r.nome)}</b><small>${esc(ricWhen(r))}${r.dalle&&r.dalle!=='09:00'?' dalle '+esc(r.dalle):''}${r.sndB?' · con suono':''}${r.vidB?' · video':''}</small></span><button data-rd="${esc(r.k)}">Elimina</button></div>`).join(''):'<p>Nessuna ricorrenza salvata.</p>'}
+function initRics(){
+  loadRics().then(listRics);
+  $('#rfile').onchange=async e=>{let ok=0;const bad=[];
+    for(const file of e.target.files){try{const d=JSON.parse(await file.text());
+      if(d.tipo!=='ricorrenza-pannello'||!d.nome||!/^(\d\d-\d\d|pasqua)$/.test(d.quando)||!String(d.immagine).startsWith('data:image/'))throw 0;
+      const r={k:fkey(d.nome),nome:String(d.nome),quando:d.quando,dalle:/^\d\d:\d\d$/.test(d.dalle||'')?d.dalle:'09:00',didascalia:String(d.didascalia||'').slice(0,80),imgB:d2b(d.immagine)};
+      if(String(d.video||'').startsWith('data:video/'))r.vidB=d2b(d.video);if(String(d.suono||'').startsWith('data:audio/'))r.sndB=d2b(d.suono);
+      await ricTx('readwrite',s=>s.put(r));ok++}catch(x){bad.push(file.name)}}
+    await loadRics();listRics();e.target.value='';
+    toast(bad.length?`${ok} ricorrenze salvate; non valido: ${bad.join(', ')}`:(ok===1?'Ricorrenza salvata':ok+' ricorrenze salvate'))};
+  $('#rlist').onclick=async e=>{const b=e.target.closest('[data-rd]');if(!b)return;try{await ricTx('readwrite',s=>s.delete(b.dataset.rd))}catch(x){}await loadRics();listRics()};
+}
+/* suono della ricorrenza: una volta al giorno, la prima volta che compare */
+async function ricSound(r){const k=dkey()+'|'+r.k;if(!r.sndB||LS.get('ric_suono','')===k||cur)return;LS.set('ric_suono',k);
+  if(!ac)return;try{const buf=await ac.decodeAudioData(await r.sndB.arrayBuffer());const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=.9;s.buffer=buf;s.connect(g);g.connect(ac.destination);s.start()}catch(e){}}
+
 function listFaces(){$('#flist').innerHTML=Object.values(FACES).map(f=>`<div><img src="${esc(f.n)}" alt=""><b>${esc(f.name)}</b><button data-fd="${esc(f.k)}">Elimina</button></div>`).join('')||'<p>Nessun volto salvato: si vede l\'iniziale del nome.</p>'}
 async function putFace(f){let ok=true;try{await fdb('readwrite',s=>s.put(f));await loadFaces()}catch(e){ok=false}
   FACES[f.k]=f;listFaces();renderFam();toast(ok?'Volto salvato':'Volto caricato, ma questo browser non lo conserva: alla riapertura va ricaricato');return true}
 function initFaces(){
+  initRics();
   loadFaces().then(()=>{listFaces();renderFam()});
   $('#ffile').onchange=async e=>{const file=e.target.files[0];if(!file)return;
     try{const d=JSON.parse(await file.text());if(d.tipo!=='volto-pannello'||!d.name||!String(d.n).startsWith('data:image/'))throw 0;
@@ -883,7 +925,7 @@ function startPanel(){
   $('#pexit').onclick=async()=>{await stopBeat();LS.set('role',null);location.reload()};
   sub(tp(),'12h',onPanelMsg,on=>{$('#net').classList.toggle('on',on);$('#nett').textContent=on?'Collegato':on===null?'Collegamento…':'Non collegato';if(on)flush()});
   fotoLoad().then(applyMode);sub(tfoto(),'72h',onFoto,()=>{});
-  setInterval(()=>{if(viewMode()==='frame'&&FOTO.length>1){fIdx++;showFoto()}},FOTO_EVERY);
+  setInterval(()=>{if(viewMode()!=='frame')return;const r=ricToday();if(FOTO.length>1||r){if(!(r&&fSlot%6===5))fIdx++;fSlot++;showFoto()}},FOTO_EVERY);
   $('#fcall').onclick=()=>$('#callb').click();
   document.addEventListener('click',()=>{awakeUntil=Date.now()+AWAKE;applyMode();if(!cur)setTimeout(check,300)},true);
   setInterval(()=>{tick();applyMode()},1000);setInterval(()=>{renderPanel();check();upCheck()},15000);beat();setInterval(beat,BEAT_EVERY);
@@ -1051,8 +1093,19 @@ let awakeUntil=0,fIdx=0,fShown='';
 const isNight=(n=new Date())=>{const h=n.getHours();return h>=22||h<7};
 const isAwake=()=>Date.now()<awakeUntil;
 function soonItem(){const now=new Date(),d=day();return items().find(a=>!d.done[a.id]&&(at(a.t)-now)/60000<=30&&(now-at(a.t))/60000<=180)}
-function viewMode(){if(isAwake()||person)return 'normal';if(isNight())return 'night';const h=new Date().getHours();if(h>=9&&FOTO.length&&!soonItem())return 'frame';return 'normal'}
-function showFoto(){if(!FOTO.length){fShown='';$('#fimg').removeAttribute('src');$('#fbg').removeAttribute('src');return}fIdx%=FOTO.length;const f=FOTO[fIdx];if(fShown===f.id)return;fShown=f.id;
+function viewMode(){if(isAwake()||person)return 'normal';if(isNight())return 'night';const h=new Date().getHours();if(h>=9&&(FOTO.length||ricToday())&&!soonItem())return 'frame';return 'normal'}
+let fSlot=0;
+function showRic(r){if(fShown==='ric:'+r.k)return;fShown='ric:'+r.k;const v=$('#fvid');
+  $('#fbg').src=r.img;$('#fcap').textContent=r.didascalia||'';$('#fcap').classList.toggle('hide',!r.didascalia);
+  if(r.vid){$('#fimg').classList.add('hide');v.classList.remove('hide');if(v.src!==r.vid)v.src=r.vid;v.loop=false;try{v.currentTime=0;v.play().catch(()=>{})}catch(e){} /* finito il video resta fermo sull'ultima immagine */}
+  else{v.pause();v.classList.add('hide');$('#fimg').classList.remove('hide');$('#fimg').src=r.img}
+  ricSound(r)}
+function showFoto(){const r=viewMode()==='frame'?ricToday():null;
+  /* la ricorrenza del giorno: ogni 5 foto, oppure sempre se non ci sono foto */
+  if(r&&(!FOTO.length||fSlot%6===5)){showRic(r);return}
+  if(!FOTO.length){fShown='';$('#fimg').removeAttribute('src');$('#fbg').removeAttribute('src');return}
+  $('#fvid').pause();$('#fvid').classList.add('hide');$('#fimg').classList.remove('hide');
+  fIdx%=FOTO.length;const f=FOTO[fIdx];if(fShown===f.id)return;fShown=f.id;
   $('#fimg').src=f.url;$('#fbg').src=f.url;
   const cap=[f.from&&('Da '+f.from),f.desc].filter(Boolean).join(' · ');$('#fcap').textContent=cap;$('#fcap').classList.toggle('hide',!cap)}
 function applyMode(){const m=viewMode(),n=new Date();
