@@ -25,6 +25,16 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 h1,h2{line-height:1.1;margin:0}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* proposta: messaggio aperto piu' arioso, testo grande dentro una cornice */
+#msg.open{gap:22px;justify-content:flex-start}
+#msg.open .mtop{margin-top:0;gap:24px}
+#msg.open .av{width:clamp(84px,10vw,112px)}
+#msg.open .btns .big{min-height:0;padding-top:20px;padding-bottom:20px}
+#msg.open h2{font-size:clamp(36px,5.2vw,58px);white-space:nowrap}
+#msg.open .k{font-size:24px}
+#msg.open #mtextv{flex:1 1 auto;min-height:0;display:block;align-content:center;background:#f4f9fe;border:6px solid var(--mc,#8fd3ff);border-radius:30px;padding:24px 34px;font-size:clamp(40px,6.2vw,74px);font-weight:600;line-height:1.18;overflow:hidden}
+#msg.open #mafter{margin-top:0;margin-bottom:0}
 </style>
 </head>
 <body>
@@ -114,7 +124,7 @@ label{display:grid;gap:6px;font-weight:700}
 </style>
 <section id="panel" class="hide">
   <div id="clk"><div id="clock">--:--</div><div id="date"></div>
-    <div id="sys"><div id="netw"><span id="net"><i></i><span id="nett">Collegamento…</span></span><span id="ver">MinaOS 26.12m</span></div>
+    <div id="sys"><div id="netw"><span id="net"><i></i><span id="nett">Collegamento…</span></span><span id="ver">MinaOS 26.12n</span></div>
       <button id="gear" aria-label="Impostazioni (tieni premuto)"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     </div>
   </div>
@@ -333,7 +343,7 @@ label{display:grid;gap:6px;font-weight:700}
 
 <section id="admin" class="hide">
   <h1>Gestione pannello</h1>
-  <p class="small" style="opacity:.4;margin-top:-6px">MinaOS 26.12m</p>
+  <p class="small" style="opacity:.4;margin-top:-6px">MinaOS 26.12n</p>
 
   <div class="card">
     <h2>Nuovo messaggio per il pannello</h2>
@@ -385,7 +395,7 @@ label{display:grid;gap:6px;font-weight:700}
 
 <section id="solo" class="hide">
   <h1>Messaggi alla Lavagna</h1>
-  <p class="small" style="opacity:.4;margin-top:-6px">MinaOS 26.12m</p>
+  <p class="small" style="opacity:.4;margin-top:-6px">MinaOS 26.12n</p>
   <div class="card">
     <label>Il tuo nome <input id="sme" placeholder="es. Laura" autocomplete="off"></label>
     <p class="small">Sulla Lavagna comparirà "Messaggio da" seguito da questo nome.</p>
@@ -851,7 +861,7 @@ function closeOv(){stopRing();stopMsgRing();endHint();$('#alert').classList.add(
 function showMsg(m){
   endIntro();
   cur={type:'m',m};
-  $('#mfrom').textContent=`Messaggio da ${fromOf(m)}`;$('#mtime').textContent=`Inviato ${dayLabel(m.time)}`;
+  $('#msg').style.setProperty('--mc',famColor(fromOf(m)));$('#mfrom').textContent=`Messaggio da ${fromOf(m)}`;$('#mtime').textContent=`Inviato ${dayLabel(m.time)}`;
   $('#mtextv').textContent=m.message;$('#mtextv').classList.add('hide');
   $('#mchoose').classList.remove('hide');$('#mafter').classList.add('hide');$('#msg').classList.remove('open');drawFace(fromOf(m));pose($('#mav'),'');
   $('#msg').classList.remove('hide');
@@ -901,8 +911,11 @@ function startPanel(){
     const txt=`${a.title} (${old?'ieri, ':''}${a.t}) fatta alle ${n}${!old&&d.missed[a.id]?', in ritardo':''}`;
     if(upCombo){upCombo=false;pub(tf(),'La mamma si è alzata: '+txt,{title:'Buongiorno',priority:3,tags:['sunrise','white_check_mark']})}
     else pub(tf(),txt,{title:'Confermato',priority:3,tags:['white_check_mark']});closeOv()};
+  /* il testo del messaggio si adatta alla cornice: parte grande e si rimpicciolisce finche' ci sta */
+  const fitMsg=()=>requestAnimationFrame(()=>{const e=$('#mtextv');let f=Math.min(74,innerWidth*.062);e.style.fontSize=f+'px';
+    while(f>26&&(e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2)){f-=2;e.style.fontSize=f+'px'}});
   const openMsg=listen=>{if(!cur||cur.type!=='m')return;stopMsgRing();stopRing();$('#msg').classList.add('open');cur.opened=true;cur.m.cycle='done';cur.m.cday=dkey();saveQ();cur.heard=cur.heard||listen;
-    $('#mtextv').classList.remove('hide');$('#mchoose').classList.add('hide');$('#mafter').classList.remove('hide');
+    $('#mtextv').classList.remove('hide');$('#mchoose').classList.add('hide');$('#mafter').classList.remove('hide');fitMsg();
     if(listen)setTimeout(()=>{if(cur&&cur.type==='m')say(cur.m.message,true)},150)};
   $('#mshow').onclick=()=>openMsg(false);
   $('#apend').onclick=showHint;$('#intro').onclick=endIntro;
